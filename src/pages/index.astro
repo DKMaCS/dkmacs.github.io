@@ -1,6 +1,7 @@
 
 ---
 import Layout from '../layouts/Layout.astro';
+import Currently from '../components/Currently.astro';
 import data from '../data/content.json';
 
 const recent = [...data.posts]
@@ -63,17 +64,7 @@ const socials = [
 
     </section>
 
-    <section class="home-section">
-
-        <h2>Currently</h2>
-
-        <p>{data.seeking}</p>
-
-        {data.currently.map(activity => (
-            <p>{activity}</p>
-        ))}
-
-    </section>
+    <Currently />
 
     <section class="home-section">
 

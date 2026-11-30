@@ -1,0 +1,38 @@
+[
+  {
+    "category": "Research",
+    "title": "Human–AI Collaboration",
+    "description": "Exploring AI uncertainty, reliability and human decision-making.",
+    "icon": "brain",
+    "color": "#7795da",
+    "status": "Ongoing",
+    "url": ""
+  },
+  {
+    "category": "Athletics",
+    "title": "Road to HYROX",
+    "description": "Training for HYROX Portland 2027 with a target finish time under 90 minutes.",
+    "icon": "timer",
+    "color": "#dc8650",
+    "status": "In training",
+    "url": ""
+  },
+  {
+    "category": "Adventure",
+    "title": "Beyond the Ordinary",
+    "description": "Exploring motorsports, aviation, travel and the outdoors.",
+    "icon": "compass",
+    "color": "#55a78b",
+    "status": "Exploring",
+    "url": ""
+  },
+  {
+    "category": "Professional",
+    "title": "Enterprise AI & Technology",
+    "description": "Connecting technical innovation with real-world applications.",
+    "icon": "briefcase",
+    "color": "#ad88cd",
+    "status": "Ongoing",
+    "url": "/resume/"
+  }
+]

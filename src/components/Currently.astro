@@ -1,0 +1,192 @@
+
+---
+import activities from '../data/currently.json';
+
+const icons: Record<string, string> = {
+  brain: '🧠',
+  timer: '⏱',
+  compass: '🧭',
+  briefcase: '💼'
+};
+---
+
+<section class="currently-section">
+  <div class="currently-heading">
+    <h2>Currently</h2>
+    <span>What I'm up to</span>
+  </div>
+
+  <div class="currently-grid">
+    {activities.map(activity => (
+      <article
+        class="currently-card"
+        style={`--card-accent: ${activity.color}`}
+      >
+        <div class="card-top">
+          <span class="card-icon" aria-hidden="true">
+            {icons[activity.icon] || '✦'}
+          </span>
+
+          <span class="card-status">
+            <span class="status-dot"></span>
+            {activity.status}
+          </span>
+        </div>
+
+        <div class="card-category">
+          {activity.category}
+        </div>
+
+        <h3>{activity.title}</h3>
+
+        <p>{activity.description}</p>
+
+        {activity.url && (
+          <a class="card-link" href={activity.url}>
+            Explore →
+          </a>
+        )}
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .currently-section {
+    margin: 40px 0;
+  }
+
+  .currently-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .currently-heading h2 {
+    margin: 0;
+  }
+
+  .currently-heading > span {
+    font-size: 0.85rem;
+    opacity: 0.65;
+  }
+
+  .currently-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .currently-card {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    padding: 22px;
+    border: 1px solid currentColor;
+    border-color: color-mix(
+      in srgb, currentColor 16%, transparent
+    );
+    border-top: 3px solid var(--card-accent);
+    border-radius: 12px;
+    background: var(--panel, transparent);
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  .currently-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.09);
+  }
+
+  .card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .card-icon {
+    font-size: 1.65rem;
+    line-height: 1;
+  }
+
+  .card-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.72rem;
+    opacity: 0.8;
+  }
+
+  .status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--card-accent);
+  }
+
+  .card-category {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--card-accent);
+    margin-bottom: 6px;
+  }
+
+  .currently-card h3 {
+    font-size: 1.05rem;
+    line-height: 1.4;
+    margin: 0 0 8px;
+  }
+
+  .currently-card p {
+    font-size: 0.88rem;
+    line-height: 1.6;
+    opacity: 0.8;
+    margin: 0;
+  }
+
+  .card-link {
+    display: inline-block;
+    align-self: flex-start;
+    margin-top: auto;
+    padding-top: 16px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .card-link:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 600px) {
+    .currently-grid {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .currently-card {
+      padding: 18px;
+    }
+
+    .currently-section {
+      margin: 28px 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .currently-card {
+      transition: none;
+    }
+
+    .currently-card:hover {
+      transform: none;
+    }
+  }
+</style>
