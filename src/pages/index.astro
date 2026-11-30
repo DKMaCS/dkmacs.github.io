@@ -4,6 +4,7 @@ import Layout from '../layouts/Layout.astro';
 import data from '../data/content.json';
 
 const recent = [...data.posts]
+    .filter(post => !post.hidden)
     .sort((a, b) => b.date.localeCompare(a.date))
     .slice(0, 3);
 

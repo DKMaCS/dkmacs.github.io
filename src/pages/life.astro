@@ -3,7 +3,7 @@
 import data from '../data/content.json';
 import Layout from '../layouts/Layout.astro';
 
-const posts = [...data.posts].sort((a,b) => b.date.localeCompare(a.date));
+const posts = [...data.posts].filter(post => !post.hidden).sort((a,b) => b.date.localeCompare(a.date));
 const collections = [...data.collections].sort((a,b) => Number(b.featured) - Number(a.featured));
 const externalTypes = ['youtube', 'instagram', 'vimeo', 'spotify', 'link'];
 const categories = ['All', ...new Set([...posts, ...collections].map(p => p.category))];
