@@ -1,0 +1,325 @@
+{
+  "name": "Dennis Kim",
+  "firstName": "Dennis",
+  "headline": "Human–AI Collaboration",
+  "location": "Colorado, USA",
+  "portrait": "/assets/pfp.jpg",
+  "resume": "/assets/resume.pdf",
+  "bio": "I’m a computer science Ph.D. researcher at Colorado State University. My background is in mathematical sciences, and my research focuses on human–AI interaction and decision-making. Outside work, I enjoy strength training, endurance sports, and travel.",
+  "seeking": "Seeking: Customer-facing opportunities in AI and enterprise technology, including technical sales, solutions engineering and account management.",
+  "socials": {
+    "github": "https://github.com/DKMaCS",
+    "linkedin": "https://www.linkedin.com/in/denniskim1008/",
+    "instagram": "https://www.instagram.com/notorious_r.b.f/"
+  },
+  "contact": {
+    "endpoint": "https://api.web3forms.com/submit",
+    "accessKey": "a83c98b0-cb05-466a-a145-1ecaa9f7c948"
+  },
+  "currently": [
+    "Research: human–AI interaction and decision-making.",
+    "Personal: training for HYROX competitions and traveling."
+  ],
+  "timeline": [
+    {
+      "date": "Present",
+      "title": "Ph.D. in Computer Science",
+      "place": "Colorado State University",
+      "detail": "Researching human–AI interaction, trust and decision support."
+    },
+    {
+      "date": "2023",
+      "title": "M.S. in Mathematical Sciences",
+      "place": "NYU Tandon School of Engineering",
+      "detail": "Graduate study in mathematical sciences and quantitative methods."
+    }
+  ],
+
+  "achievements": [
+
+      {
+          "id": "cfa-charter",
+          "category": "Professional",
+          "year": "2019",
+          "title": "Earned the Chartered Financial Analyst (CFA) Charter",
+          "description": "Awarded the CFA charter by CFA Institute.",
+          "detail": "Completed all three levels of the CFA Program and fulfilled the professional experience requirements for earning the charter. The program encompasses investment analysis, portfolio management, quantitative methods, financial reporting, economics, risk management, and professional ethics.",
+          "featured": true
+      },
+
+      {
+        "id": "cross-domain-human-ai-research",
+        "category": "Research",
+        "year": "2026",
+        "title": "Evaluative Dynamics of AI Integration and Expert Performance under Epistemic Dependence across Heterogeneous Stakes",
+        "description": "First-author research preprint examining human–AI collaboration across medical and academic advising workflows (N = 323).",
+        "detail": "Co-authored with Roya Daneshi, Nikhil Krishnaswamy, Bruce Draper, and Sarath Sreedharan. This research investigates how AI integration strategies and expert performance influence user evaluations across domains with different stakes. Findings demonstrate that expert errors consistently reduced evaluations of human experts, while the effects of AI integration were more context-dependent. The research provides insights into designing AI-assisted expert workflows and understanding user perceptions of AI oversight.",
+        "featured": true,
+        "links": [
+            {
+                "label": "Read preprint on arXiv",
+                "url": "https://arxiv.org/abs/2609.23135"
+            },
+            {
+                "label": "View full paper (PDF)",
+                "url": "https://arxiv.org/pdf/2609.23135"
+            }
+        ]
+    },
+
+      {
+          "id": "aies-2026",
+          "category": "Research",
+          "year": "2026",
+          "title": "AIES 2026 Research Publication",
+          "description": "Peer-reviewed research on trust in human–AI advisory workflows.",
+          "detail": "Asymmetric Trust Effects of Corrective AI in Expert Advisory Workflows Under Epistemic Dependence. This research examines how corrective AI interventions and human advisor performance influence trust in experts, AI systems, and collaborative teams.",
+          "featured": true,
+          "links": [
+            {
+                "label": "Read publication",
+                "url": "https://ojs.aaai.org/index.php/AIES/article/view/43244"
+            },
+            {
+                "label": "Conference website",
+                "url": "https://www.aies-conference.com/2026/"
+            }
+        ]
+      },
+      {
+          "id": "cross-domain-human-ai-research",
+          "category": "Research",
+          "year": "2026",
+          "title": "Cross-domain human–AI research",
+          "description": "Conducted research across advisory and medical workflows involving 323 participants.",
+          "detail": "Designed controlled human–AI experiments and developed a cross-domain quantitative analysis pipeline in Python. The research examined how AI integration strategies and human expert performance influence trust, perceived expertise, and evaluations of collaborative systems.",
+          "featured": true
+      },
+      {
+          "id": "nyu-masters",
+          "category": "Education",
+          "year": "2023",
+          "title": "M.S. in Mathematical Sciences",
+          "description": "New York University, Tandon School of Engineering.",
+          "detail": "Completed graduate studies in mathematical sciences, developing a foundation in mathematical reasoning, quantitative analysis, and computational problem-solving.",
+          "featured": false
+      },
+      {
+          "id": "woori-survey-analysis",
+          "category": "Professional",
+          "year": "2023",
+          "title": "End-to-end survey analytics project",
+          "description": "Developed a quantitative and qualitative analytics workflow to support organizational decision-making.",
+          "detail": "Independently developed a survey analytics workflow combining statistical subgroup analysis and natural language processing. Presented findings directly to organizational principals to inform outreach, messaging, and resource allocation.",
+          "featured": false
+      },
+      {
+          "id": "morgan-stanley-client-acquisition",
+          "category": "Professional",
+          "year": "2017–2018",
+          "title": "$10M+ in onboarded client assets",
+          "description": "Sourced prospective clients who subsequently onboarded with the Morgan Stanley team.",
+          "detail": "Generated approximately a 4% prospect-to-meeting rate through outbound prospecting, networking, and referrals. Sourced 12 prospect meetings, six of which ultimately onboarded with the team and represented more than $10 million in assets under management. Supported discovery, financial analysis, presentations, objection handling, and onboarding.",
+          "featured": true
+      },
+      {
+          "id": "advisor-trust-services",
+          "category": "Professional",
+          "year": "2016–2017",
+          "title": "Advisor Trust Services operations",
+          "description": "Contributed to operationalizing a trust-services business supporting financial advisors.",
+          "detail": "Helped define reporting and oversight responsibilities across the organization, supporting the operational development of Advisor Trust Services at BOKF Financial.",
+          "featured": false
+      },
+      {
+          "id": "portfolio-risk-oversight",
+          "category": "Professional",
+          "year": "2016–2017",
+          "title": "Investment risk oversight across $280M+",
+          "description": "Oversaw fiduciary and investment-risk considerations across 299 portfolios.",
+          "detail": "Identified and evaluated issues concerning portfolio constraints, fiduciary obligations, legal exposure, and governance requirements across more than $280 million in assets under administration.",
+          "featured": true
+      },
+      {
+          "id": "client-relationship-expansion",
+          "category": "Professional",
+          "year": "2014–2016",
+          "title": "$15M client relationship expansion",
+          "description": "Helped secure additional client assets through quantitative financial analysis.",
+          "detail": "Developed a cost-benefit and risk analysis demonstrating the long-term financial advantages of consolidating an existing client relationship. The analysis helped persuade the client to transfer an additional $15 million in assets.",
+          "featured": true
+      }
+  ],
+
+  "posts": [
+
+
+    {
+      "id": "lisbon-friends",
+      "category": "Travel",
+      "date": "2026-08-20",
+      "title": "Travel memories",
+      "caption": "A few moments from my travels.",
+      "media": [
+        {
+          "type": "instagram",
+          "src": "https://www.instagram.com/p/DcPv7lskeNN/"
+        }
+      ],
+      "collection": "personal-life"
+    },
+
+
+    {
+
+        "id": "lisbon-trip",
+        "category": "Travel",
+        "date": "2026-08-20",
+        "title": "Lisbon, Portugal",
+        "caption": "The start of a new love affair.",
+        "cover": "/assets/lisbon-tram-seo.jpg",
+        "media": [
+          {
+            "type": "instagram",
+            "src": "https://www.instagram.com/p/DcPqrczkViv/?img_index=1"
+          }
+        ],
+        "collection": "personal-life"
+      },
+      {
+      "id": "embed-demo",
+      "category": "Personal",
+      "date": "2026-11-28",
+      "title": "External media demo",
+      "caption": "Sample public media for testing the new viewer; not my own content. Use the arrows to switch media.",
+      "media": [
+        {
+          "type": "youtube",
+          "src": "https://www.youtube.com/watch?v=M7lc1UVf-VE",
+          "alt": "YouTube embedded player demonstration"
+        },
+        {
+          "type": "vimeo",
+          "src": "https://vimeo.com/76979871",
+          "alt": "Vimeo example"
+        },
+        {
+          "type": "spotify",
+          "src": "https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT",
+          "alt": "Spotify example"
+        },
+        {
+          "type": "link",
+          "src": "https://www.instagram.com/",
+          "title": "Instagram",
+          "description": "Replace this link with a public Instagram post or Reel using type instagram."
+        }
+      ]
+    },
+    {
+      "id": "training",
+      "category": "Fitness",
+      "date": "2026-11-28",
+      "title": "The training journey",
+      "caption": "Building strength, endurance and consistency. Replace this sample caption with your own update.",
+      "media": [
+        {
+          "src": "/assets/fitness.svg",
+          "alt": "Illustrative fitness placeholder"
+        },
+        {
+          "src": "/assets/race.svg",
+          "alt": "Second illustrative training image"
+        }
+      ],
+      "collection": "road-to-hyrox"
+    },
+    {
+      "id": "research",
+      "category": "Research",
+      "date": "2026-11-27",
+      "title": "Behind the research",
+      "caption": "A space to share research milestones and what I’m learning.",
+      "media": [
+        {
+          "src": "/assets/research.svg",
+          "alt": "Illustrative research placeholder"
+        }
+      ],
+      "collection": "research-journey"
+    },
+
+    {
+      "id": "race",
+      "category": "Fitness",
+      "date": "2026-11-25",
+      "title": "Road to HYROX",
+      "caption": "Preparing for a new endurance challenge.",
+      "media": [
+        {
+          "src": "/assets/race.svg",
+          "alt": "Illustrative race placeholder"
+        }
+      ],
+      "collection": "road-to-hyrox"
+    },
+    {
+      "id": "personal",
+      "category": "Personal",
+      "date": "2026-11-24",
+      "title": "Outside the office",
+      "caption": "A space for moments from everyday life.",
+      "media": [
+        {
+          "src": "/assets/personal.svg",
+          "alt": "Illustrative personal placeholder"
+        }
+      ],
+      "collection": "personal-life"
+    },
+    {
+      "id": "ideas",
+      "category": "Research",
+      "date": "2026-11-23",
+      "title": "Ideas in progress",
+      "caption": "Notes from the process of asking better questions.",
+      "media": [
+        {
+          "src": "/assets/ideas.svg",
+          "alt": "Illustrative ideas placeholder"
+        }
+      ],
+      "collection": "research-journey"
+    }
+  ],
+  "collections": [
+    {
+      "id": "road-to-hyrox",
+      "title": "Road to HYROX",
+      "category": "Fitness",
+      "description": "From strength training to hybrid racing.",
+      "cover": "/assets/race.svg",
+      "status": "Ongoing",
+      "featured": true
+    },
+    {
+      "id": "research-journey",
+      "title": "Research journey",
+      "category": "Research",
+      "description": "Questions, ideas and milestones in human–AI interaction.",
+      "cover": "/assets/research.svg",
+      "status": "Ongoing",
+      "featured": true
+    },
+
+    {
+      "id": "personal-life",
+      "title": "Personal life",
+      "category": "Personal",
+      "description": "Moments and experiences outside of work.",
+      "cover": "/assets/personal.svg",
+      "status": "Ongoing",
+      "featured": true
+    }
+  ]
+}

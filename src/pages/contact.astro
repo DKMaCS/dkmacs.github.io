@@ -1,0 +1,349 @@
+
+---
+import Layout from '../layouts/Layout.astro';
+import data from '../data/content.json';
+
+const endpoint = data.contact?.endpoint || '';
+const accessKey = data.contact?.accessKey || '';
+---
+
+<Layout title="Contact" page="Contact">
+
+    <section class="contact-section">
+
+        <h1>Contact me</h1>
+
+        <p class="contact-intro">
+            Feel free to reach out about professional opportunities,
+            research collaborations, or simply to connect.
+        </p>
+
+        <form
+            id="contact-form"
+            action={endpoint || undefined}
+            method="POST"
+        >
+        <input
+            type="hidden"
+            name="access_key"
+            value={accessKey}
+        />
+
+        <input
+            type="hidden"
+            name="from_name"
+            value="Personal Website"
+        />
+
+            <div class="contact-field">
+                <label for="name">Name</label>
+
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    placeholder="Your name"
+                    autocomplete="name"
+                    maxlength="120"
+                    required
+                />
+            </div>
+
+            <div class="contact-field">
+                <label for="email">Email</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Your email address"
+                    autocomplete="email"
+                    required
+                />
+            </div>
+
+            <div class="contact-field">
+                <label for="subject">Subject</label>
+
+                <select id="subject" name="subject" required>
+                    <option value="General inquiry">
+                        General inquiry
+                    </option>
+
+                    <option value="Professional opportunity">
+                        Professional opportunity
+                    </option>
+
+                    <option value="Research collaboration">
+                        Research collaboration
+                    </option>
+
+                    <option value="Personal connection">
+                        Personal connection
+                    </option>
+
+                    <option value="Other">
+                        Other
+                    </option>
+                </select>
+            </div>
+
+            <div class="contact-field">
+                <label for="message">Message</label>
+
+                <textarea
+                    id="message"
+                    name="message"
+                    rows="7"
+                    placeholder="Your message..."
+                    maxlength="5000"
+                    required
+                ></textarea>
+            </div>
+
+            <input
+                type="checkbox"
+                name="botcheck"
+                style="display:none"
+                tabindex="-1"
+                autocomplete="off"
+                aria-hidden="true"
+            />
+
+            <p class="privacy-note">
+                Your information will be used to respond to your
+                inquiry. Form submissions are processed by Web3Forms.
+            </p>
+
+            <button
+                id="submit-button"
+                type="submit"
+                disabled={!endpoint || !accessKey}
+            >
+                Send message →
+            </button>
+
+            <p
+                id="form-status"
+                role="status"
+                aria-live="polite"
+            >
+                {(!endpoint || !accessKey) && 'Contact form is not configured yet.'}
+            </p>
+
+        </form>
+
+        {data.socials.linkedin && (
+            <div class="contact-alternative">
+
+                <p>
+                    Alternatively, you can connect with me on
+                    <a
+                        href={data.socials.linkedin}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        LinkedIn ↗
+                    </a>.
+                </p>
+
+            </div>
+        )}
+
+    </section>
+
+</Layout>
+
+<script is:inline>
+
+    const form = document.getElementById('contact-form');
+    const status = document.getElementById('form-status');
+    const button = document.getElementById('submit-button');
+
+    form.addEventListener('submit', async function (event) {
+
+        event.preventDefault();
+
+        if (!form.getAttribute('action')) {
+            status.textContent = 'Contact form is not configured yet.';
+            return;
+        }
+
+        button.disabled = true;
+        button.textContent = 'Sending...';
+
+        status.textContent = '';
+        status.className = '';
+
+        try {
+
+            const response = await fetch(form.action, {
+                method: 'POST',
+                body: new FormData(form),
+                headers: {
+                    'Accept': 'application/json'
+                }
+            });
+
+            const result = await response.json();
+
+            if (response.ok && result.success) {
+
+                status.textContent =
+                    'Thank you for reaching out! Your message has been submitted.';
+
+                status.className = 'success';
+
+                form.reset();
+
+            } else {
+
+                status.textContent =
+                    'Unable to send your message. Please try again.';
+
+                status.className = 'error';
+
+            }
+
+        } catch (error) {
+
+            status.textContent =
+                'A connection error occurred. Please try again.';
+
+            status.className = 'error';
+
+        } finally {
+
+            button.disabled = false;
+            button.textContent = 'Send message →';
+
+        }
+
+    });
+
+</script>
+
+<style>
+
+    .contact-section {
+        max-width: 620px;
+        margin: 0 auto;
+        padding: 20px 0 50px;
+    }
+
+    .contact-intro {
+        line-height: 1.7;
+        margin-bottom: 32px;
+    }
+
+    #contact-form {
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+    }
+
+    .contact-field {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .contact-field label {
+        font-size: 0.9rem;
+        font-weight: 500;
+    }
+
+    .contact-field input,
+    .contact-field select,
+    .contact-field textarea {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 12px 14px;
+        border: 1px solid var(--line, #888);
+        border-radius: 4px;
+        background: var(--panel, transparent);
+        color: inherit;
+        font-family: inherit;
+        font-size: 1rem;
+        color-scheme: light dark;
+    }
+
+    .contact-field textarea {
+        resize: vertical;
+        min-height: 150px;
+    }
+
+    .contact-field input:focus,
+    .contact-field select:focus,
+    .contact-field textarea:focus {
+        outline: 2px solid currentColor;
+        outline-offset: 2px;
+    }
+
+    .privacy-note {
+        font-size: 0.8rem;
+        line-height: 1.5;
+        opacity: 0.7;
+        margin: 0;
+    }
+
+    #submit-button {
+        align-self: flex-start;
+        padding: 12px 24px;
+        border: 1px solid currentColor;
+        border-radius: 4px;
+        background: transparent;
+        color: inherit;
+        font-family: inherit;
+        font-size: 0.95rem;
+        cursor: pointer;
+        transition: opacity 0.2s ease;
+    }
+
+    #submit-button:hover {
+        opacity: 0.65;
+    }
+
+    #submit-button:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+    }
+
+    #form-status {
+        font-size: 0.9rem;
+        margin: 0;
+        line-height: 1.6;
+    }
+
+    #form-status:empty {
+        display: none;
+    }
+
+    #form-status.success {
+        color: #38965c;
+    }
+
+    #form-status.error {
+        color: #d34f4f;
+    }
+
+    .contact-alternative {
+        border-top: 1px solid var(--line, #888);
+        margin-top: 32px;
+        padding-top: 20px;
+        font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+
+        .contact-section {
+            padding-top: 10px;
+        }
+
+        #submit-button {
+            width: 100%;
+        }
+
+    }
+
+</style>

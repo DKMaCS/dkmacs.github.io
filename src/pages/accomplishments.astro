@@ -1,0 +1,1025 @@
+
+---
+import Layout from '../layouts/Layout.astro';
+import data from '../data/content.json';
+
+const achievements = [...data.achievements].sort(
+    (a, b) => Number(b.year.slice(0, 4)) - Number(a.year.slice(0, 4))
+);
+
+const categories = [
+    'All',
+    ...new Set(achievements.map(a => a.category))
+];
+---
+
+<Layout title="Accomplishments" page="Accomplishments">
+
+    <section class="achievement-page">
+
+        <div class="achievement-intro">
+
+            <h1>Accomplishments</h1>
+
+            <p class="muted">
+                Selected milestones across my professional,
+                academic, and personal pursuits.
+            </p>
+
+        </div>
+
+
+        <!-- Category filters -->
+
+        <div class="achievement-filters" aria-label="Filter accomplishments">
+
+            {categories.map((category, i) => (
+
+                <button
+                    type="button"
+                    class:list={[
+                        'achievement-filter',
+                        { active: i === 0 }
+                    ]}
+                    data-category={category}
+                    aria-pressed={i === 0 ? 'true' : 'false'}
+                >
+                    {category}
+                </button>
+
+            ))}
+
+        </div>
+
+
+        <!-- Accomplishment controls -->
+
+        <div class="achievement-toolbar">
+
+            <span
+                id="achievement-count"
+                class="muted"
+                aria-live="polite"
+            >
+                {achievements.length} accomplishments
+            </span>
+
+            <button
+                type="button"
+                id="expand-achievements"
+                class="achievement-text-button"
+                aria-expanded="false"
+            >
+                Expand all +
+            </button>
+
+        </div>
+
+
+        <!-- Accomplishment archive -->
+
+        <div class="achievement-list">
+
+            {achievements.map((achievement, i) => (
+
+                <article
+                    class="achievement-entry"
+                    data-category={achievement.category}
+                    id={'achievement-' + (
+                        achievement.id || i
+                    )}
+                >
+
+                    <div class="achievement-year">
+
+                        {achievement.year}
+
+                    </div>
+
+
+                    <details class="achievement-details">
+
+                        <summary>
+
+                            <div class="achievement-summary">
+
+                                <div class="achievement-main">
+
+                                    <div class="achievement-meta">
+
+                                        <span class="achievement-category">
+                                            {achievement.category}
+                                        </span>
+
+                                        {achievement.featured && (
+
+                                            <span
+                                                class="achievement-featured"
+                                                title="Selected accomplishment"
+                                            >
+                                                ★ Featured
+                                            </span>
+
+                                        )}
+
+                                    </div>
+
+                                    <h2>{achievement.title}</h2>
+
+                                    <p class="achievement-description">
+                                        {achievement.description}
+                                    </p>
+
+                                </div>
+
+                                <span
+                                    class="achievement-toggle"
+                                    aria-hidden="true"
+                                ></span>
+
+                            </div>
+
+                        </summary>
+
+
+                        <!-- Expanded content -->
+
+                        <div class="achievement-content">
+
+                            {achievement.detail && (
+
+                                <p class="achievement-detail-text">
+                                    {achievement.detail}
+                                </p>
+
+                            )}
+
+
+                            <!-- Optional supporting media -->
+
+                            {achievement.media?.length > 0 && (
+
+                                <div class="achievement-media">
+
+                                    {achievement.media.map(media => (
+
+                                        <div class="achievement-media-item">
+
+                                            {media.type === 'video' ? (
+
+                                                <video
+                                                    src={media.src}
+                                                    controls
+                                                    playsinline
+                                                    preload="none"
+                                                />
+
+                                            ) : media.type === 'pdf' ? (
+
+                                                <a
+                                                    class="achievement-document"
+                                                    href={media.src}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                >
+                                                    <span>▤</span>
+                                                    {media.title || 'View document'}
+                                                    ↗
+                                                </a>
+
+                                            ) : (
+
+                                                <button
+                                                    type="button"
+                                                    class="achievement-image-button"
+                                                    data-image={media.src}
+                                                    data-alt={media.alt || achievement.title}
+                                                    aria-label={'Enlarge image: ' + achievement.title}
+                                                >
+
+                                                    <img
+                                                        src={media.src}
+                                                        alt={media.alt || achievement.title}
+                                                        loading="lazy"
+                                                    />
+
+                                                </button>
+
+                                            )}
+
+                                            {media.caption && (
+
+                                                <p class="achievement-media-caption">
+                                                    {media.caption}
+                                                </p>
+
+                                            )}
+
+                                        </div>
+
+                                    ))}
+
+                                </div>
+
+                            )}
+
+
+                            <!-- External links -->
+
+                            {achievement.links?.length > 0 && (
+
+                                <div class="achievement-links">
+
+                                    {achievement.links.map(link => (
+
+                                        <a
+                                            href={link.url}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                        >
+                                            {link.label} ↗
+                                        </a>
+
+                                    ))}
+
+                                </div>
+
+                            )}
+
+
+                            <!-- Share individual accomplishment -->
+
+                            <div class="achievement-share">
+
+                                <button
+                                    type="button"
+                                    class="achievement-text-button share-achievement"
+                                    data-achievement-id={
+                                        'achievement-' +
+                                        (achievement.id || i)
+                                    }
+                                >
+                                    Copy link
+                                </button>
+
+                                <span
+                                    class="achievement-share-status"
+                                    role="status"
+                                ></span>
+
+                            </div>
+
+                        </div>
+
+                    </details>
+
+                </article>
+
+            ))}
+
+        </div>
+
+
+        <p
+            id="empty-achievements"
+            class="muted"
+            hidden
+        >
+            No accomplishments in this category yet.
+        </p>
+
+    </section>
+
+
+    <!-- Full-size image viewer -->
+
+    <dialog id="achievement-image-viewer">
+
+        <div class="achievement-viewer-header">
+
+            <button
+                type="button"
+                id="close-achievement-image"
+                aria-label="Close image"
+            >
+                ×
+            </button>
+
+        </div>
+
+        <img
+            id="achievement-full-image"
+            alt=""
+        />
+
+        <p id="achievement-image-caption"></p>
+
+    </dialog>
+
+</Layout>
+
+
+<script is:inline>
+
+    const filters = Array.from(
+        document.querySelectorAll('.achievement-filter')
+    );
+
+    const entries = Array.from(
+        document.querySelectorAll('.achievement-entry')
+    );
+
+    const expandButton = document.getElementById(
+        'expand-achievements'
+    );
+
+    const count = document.getElementById(
+        'achievement-count'
+    );
+
+    const empty = document.getElementById(
+        'empty-achievements'
+    );
+
+
+    // Return visible accomplishments
+
+    function visibleAchievements() {
+
+        return entries.filter(entry => !entry.hidden);
+
+    }
+
+
+    // Update expand/collapse control
+
+    function updateExpandButton() {
+
+        const visible = visibleAchievements();
+
+        const allOpen =
+            visible.length > 0 &&
+            visible.every(entry =>
+                entry.querySelector('details').open
+            );
+
+        expandButton.textContent = allOpen
+            ? 'Collapse all −'
+            : 'Expand all +';
+
+        expandButton.setAttribute(
+            'aria-expanded',
+            String(allOpen)
+        );
+
+        expandButton.disabled = visible.length === 0;
+
+    }
+
+
+    // Category filtering
+
+    function filterAchievements(category) {
+
+        filters.forEach(button => {
+
+            const selected =
+                button.dataset.category === category;
+
+            button.classList.toggle(
+                'active',
+                selected
+            );
+
+            button.setAttribute(
+                'aria-pressed',
+                String(selected)
+            );
+
+        });
+
+        entries.forEach(entry => {
+
+            entry.hidden =
+                category !== 'All' &&
+                entry.dataset.category !== category;
+
+        });
+
+        const total = visibleAchievements().length;
+
+        count.textContent =
+            total + (
+                total === 1
+                    ? ' accomplishment'
+                    : ' accomplishments'
+            );
+
+        empty.hidden = total > 0;
+
+        updateExpandButton();
+
+    }
+
+
+    filters.forEach(button => {
+
+        button.addEventListener('click', () => {
+
+            filterAchievements(
+                button.dataset.category
+            );
+
+        });
+
+    });
+
+
+    // Expand or collapse all visible accomplishments
+
+    expandButton.addEventListener('click', () => {
+
+        const visible = visibleAchievements();
+
+        const shouldOpen = !visible.every(entry =>
+            entry.querySelector('details').open
+        );
+
+        visible.forEach(entry => {
+
+            entry.querySelector('details').open =
+                shouldOpen;
+
+        });
+
+        updateExpandButton();
+
+    });
+
+
+    entries.forEach(entry => {
+
+        entry.querySelector('details')
+            .addEventListener(
+                'toggle',
+                updateExpandButton
+            );
+
+    });
+
+
+    // Copy accomplishment URL
+
+    document.querySelectorAll('.share-achievement')
+        .forEach(button => {
+
+            button.addEventListener('click', async () => {
+
+                const url = new URL(window.location.href);
+
+                url.hash = button.dataset.achievementId;
+
+                const status =
+                    button.parentElement.querySelector(
+                        '.achievement-share-status'
+                    );
+
+                try {
+
+                    await navigator.clipboard.writeText(
+                        url.href
+                    );
+
+                    status.textContent = 'Link copied';
+
+                } catch {
+
+                    window.history.replaceState(
+                        null,
+                        '',
+                        url.href
+                    );
+
+                    status.textContent =
+                        'Copy the URL from your address bar.';
+
+                }
+
+                setTimeout(() => {
+
+                    status.textContent = '';
+
+                }, 4000);
+
+            });
+
+        });
+
+
+    // Open an accomplishment directly from a shared URL
+
+    function openLinkedAchievement() {
+
+        if (!window.location.hash) return;
+
+        let id;
+
+        try {
+
+            id = decodeURIComponent(
+                window.location.hash.slice(1)
+            );
+
+        } catch {
+
+            return;
+
+        }
+
+        const entry = document.getElementById(id);
+
+        if (
+            !entry ||
+            !entry.classList.contains('achievement-entry')
+        ) return;
+
+        filterAchievements('All');
+
+        entry.querySelector('details').open = true;
+
+        requestAnimationFrame(() => {
+
+            entry.scrollIntoView({
+                behavior: 'auto',
+                block: 'start'
+            });
+
+        });
+
+    }
+
+
+    window.addEventListener(
+        'hashchange',
+        openLinkedAchievement
+    );
+
+
+    // Supporting image gallery
+
+    const viewer = document.getElementById(
+        'achievement-image-viewer'
+    );
+
+    const fullImage = document.getElementById(
+        'achievement-full-image'
+    );
+
+    const imageCaption = document.getElementById(
+        'achievement-image-caption'
+    );
+
+
+    document.querySelectorAll('.achievement-image-button')
+        .forEach(button => {
+
+            button.addEventListener('click', () => {
+
+                fullImage.src = button.dataset.image;
+
+                fullImage.alt = button.dataset.alt;
+
+                imageCaption.textContent =
+                    button.dataset.alt;
+
+                viewer.showModal();
+
+            });
+
+        });
+
+
+    document.getElementById('close-achievement-image')
+        .addEventListener('click', () => {
+
+            viewer.close();
+
+        });
+
+
+    viewer.addEventListener('click', event => {
+
+        if (event.target === viewer) {
+
+            viewer.close();
+
+        }
+
+    });
+
+
+    viewer.addEventListener('close', () => {
+
+        fullImage.removeAttribute('src');
+
+    });
+
+
+    // Initialize
+
+    updateExpandButton();
+
+    openLinkedAchievement();
+
+</script>
+
+
+<style>
+
+    .achievement-page {
+        max-width: 850px;
+        margin: 0 auto;
+        padding-bottom: 50px;
+    }
+
+    .achievement-intro {
+        padding: 12px 0 24px;
+    }
+
+    .achievement-intro h1 {
+        margin-bottom: 12px;
+    }
+
+    .achievement-intro p {
+        line-height: 1.7;
+    }
+
+
+    /* Category filters */
+
+    .achievement-filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 22px;
+        margin: 10px 0 28px;
+    }
+
+    .achievement-filter {
+        background: transparent;
+        border: none;
+        border-bottom: 2px solid transparent;
+        padding: 8px 0;
+        font: inherit;
+        font-size: 0.9rem;
+        color: inherit;
+        opacity: 0.6;
+        cursor: pointer;
+    }
+
+    .achievement-filter:hover {
+        opacity: 1;
+    }
+
+    .achievement-filter.active {
+        opacity: 1;
+        border-bottom-color: currentColor;
+        font-weight: 600;
+    }
+
+
+    /* Toolbar */
+
+    .achievement-toolbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 14px;
+        font-size: 0.8rem;
+    }
+
+    .achievement-text-button {
+        background: transparent;
+        border: none;
+        padding: 0;
+        color: inherit;
+        font: inherit;
+        font-size: 0.8rem;
+        cursor: pointer;
+        opacity: 0.7;
+    }
+
+    .achievement-text-button:hover {
+        opacity: 1;
+        text-decoration: underline;
+    }
+
+    .achievement-text-button:disabled {
+        opacity: 0.3;
+        cursor: not-allowed;
+    }
+
+
+    /* Accomplishment archive */
+
+    .achievement-entry {
+        display: grid;
+        grid-template-columns: 105px minmax(0, 1fr);
+        gap: 24px;
+        border-top: 1px solid var(--line, #888);
+        padding: 26px 0;
+        scroll-margin-top: 120px;
+    }
+
+    .achievement-entry[hidden] {
+        display: none;
+    }
+
+    .achievement-entry:last-child {
+        border-bottom: 1px solid var(--line, #888);
+    }
+
+    .achievement-year {
+        font-size: 0.85rem;
+        opacity: 0.65;
+        font-variant-numeric: tabular-nums;
+        padding-top: 3px;
+    }
+
+    .achievement-details {
+        min-width: 0;
+    }
+
+    .achievement-details summary {
+        display: block;
+        list-style: none;
+        cursor: pointer;
+    }
+
+    .achievement-details summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .achievement-summary {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 22px;
+        gap: 16px;
+        align-items: start;
+    }
+
+    .achievement-meta {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 9px;
+    }
+
+    .achievement-category {
+        font-size: 0.75rem;
+        opacity: 0.65;
+    }
+
+    .achievement-featured {
+        font-size: 0.7rem;
+        opacity: 0.7;
+    }
+
+    .achievement-main h2 {
+        font-size: 1.15rem;
+        line-height: 1.45;
+        font-weight: 600;
+        margin: 0;
+        letter-spacing: -0.015em;
+    }
+
+    .achievement-description {
+        font-size: 0.9rem;
+        line-height: 1.65;
+        margin: 9px 0 0;
+        opacity: 0.85;
+    }
+
+    .achievement-toggle {
+        text-align: center;
+        font-size: 1.2rem;
+        line-height: 1.5;
+        opacity: 0.7;
+    }
+
+    .achievement-toggle::before {
+        content: '+';
+    }
+
+    .achievement-details[open]
+    .achievement-toggle::before {
+        content: '−';
+    }
+
+    .achievement-details summary:hover h2 {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+    }
+
+
+    /* Expanded content */
+
+    .achievement-content {
+        padding-top: 18px;
+        padding-right: 35px;
+    }
+
+    .achievement-detail-text {
+        font-size: 0.93rem;
+        line-height: 1.85;
+        margin: 0 0 20px;
+        white-space: pre-line;
+    }
+
+
+    /* Supporting media */
+
+    .achievement-media {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin: 20px 0;
+    }
+
+    .achievement-media-item {
+        min-width: 0;
+    }
+
+    .achievement-image-button {
+        display: block;
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        position: relative;
+        overflow: hidden;
+        border: none;
+        padding: 0;
+        background: var(--panel, #eeeeee);
+        cursor: zoom-in;
+    }
+
+    .achievement-image-button img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.2s ease;
+    }
+
+    .achievement-image-button:hover img {
+        transform: scale(1.035);
+    }
+
+    .achievement-media-item video {
+        width: 100%;
+        max-height: 400px;
+    }
+
+    .achievement-media-caption {
+        font-size: 0.8rem;
+        line-height: 1.5;
+        opacity: 0.7;
+        margin: 7px 0 0;
+    }
+
+    .achievement-document {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        min-height: 110px;
+        padding: 15px;
+        border: 1px solid var(--line, #888);
+        text-align: center;
+        font-size: 0.85rem;
+    }
+
+    .achievement-document span {
+        font-size: 1.5rem;
+    }
+
+
+    /* Supporting links */
+
+    .achievement-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px 22px;
+        margin: 20px 0;
+        font-size: 0.85rem;
+    }
+
+    .achievement-share {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 20px;
+    }
+
+    .achievement-share-status {
+        font-size: 0.75rem;
+        opacity: 0.7;
+    }
+
+
+    /* Full-screen image viewer */
+
+    #achievement-image-viewer {
+        width: min(90vw, 1000px);
+        max-height: 90vh;
+        overflow: auto;
+        padding: 20px;
+        border: 1px solid var(--line, #888);
+        background: var(--bg, #ffffff);
+        color: var(--ink, #222222);
+        box-sizing: border-box;
+    }
+
+    #achievement-image-viewer::backdrop {
+        background: rgba(0, 0, 0, 0.8);
+    }
+
+    .achievement-viewer-header {
+        display: flex;
+        justify-content: flex-end;
+        margin-bottom: 12px;
+    }
+
+    #close-achievement-image {
+        background: transparent;
+        border: none;
+        font-size: 1.7rem;
+        color: inherit;
+        cursor: pointer;
+    }
+
+    #achievement-full-image {
+        display: block;
+        width: 100%;
+        max-height: 72vh;
+        object-fit: contain;
+    }
+
+    #achievement-image-caption {
+        text-align: center;
+        font-size: 0.85rem;
+        margin: 12px 0 0;
+    }
+
+
+    /* Mobile layout */
+
+    @media (max-width: 600px) {
+
+        .achievement-entry {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 10px;
+            padding: 22px 0;
+            scroll-margin-top: 150px;
+        }
+
+        .achievement-year {
+            font-size: 0.78rem;
+            padding-top: 0;
+        }
+
+        .achievement-main h2 {
+            font-size: 1.05rem;
+        }
+
+        .achievement-content {
+            padding-right: 0;
+        }
+
+        .achievement-filters {
+            gap: 5px 16px;
+        }
+
+        .achievement-filter {
+            font-size: 0.82rem;
+        }
+
+        .achievement-media {
+            gap: 8px;
+        }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+        .achievement-image-button img {
+            transition: none;
+        }
+
+        .achievement-image-button:hover img {
+            transform: none;
+        }
+
+    }
+
+</style>

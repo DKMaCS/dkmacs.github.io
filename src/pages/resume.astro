@@ -1,0 +1,873 @@
+
+---
+import Layout from '../layouts/Layout.astro';
+import data from '../data/content.json';
+
+const summary = `
+    Commercial and technical professional combining experience in
+    business development, client acquisition, and financial analysis
+    with advanced training in AI and computer science. Skilled in
+    quantitative modeling, identifying business opportunities,
+    communicating complex technical concepts, and translating
+    analytical findings into actionable recommendations.
+`;
+
+const highlights = [
+    {
+        value: '$10M+',
+        description: 'AUM represented by prospects sourced and subsequently onboarded by the team.',
+        organization: 'Morgan Stanley'
+    },
+    {
+        value: '$280M+',
+        description: 'Assets under administration across 299 portfolios.',
+        organization: 'BOKF Financial'
+    },
+    {
+        value: '$15M',
+        description: 'Additional client assets consolidated with the support of my financial analysis.',
+        organization: 'Bank of Oklahoma Securities'
+    },
+    {
+        value: '323',
+        description: 'Participants analyzed across controlled human–AI research studies.',
+        organization: 'Colorado State University'
+    }
+];
+
+const experience = [
+    {
+        company: 'Colorado State University',
+        role: 'Graduate Research Assistant',
+        period: '2025 – Present',
+        location: 'Fort Collins, CO',
+        summary: 'Human–AI interaction, experimental design, and quantitative research.',
+        responsibilities: [
+            'Designed and implemented controlled 3×2 human–AI experiments across expert advisory workflows.',
+            'Investigated how AI integration strategies and expert performance influence trust, reliance, and perceived expertise.',
+            'Built a cross-domain Python analysis pipeline combining data from 323 participants.',
+            'Applied factorial ANOVA, multiple-comparison correction, heteroskedasticity-robust sensitivity tests, and ordinal models.',
+            'Translated empirical findings into design insights concerning AI oversight, adoption barriers, and stakeholder confidence.'
+        ]
+    },
+    {
+        company: 'Woori Juntos',
+        role: 'Data Scientist Intern',
+        period: '2023',
+        location: 'Remote',
+        summary: 'Applied data science, survey analytics, and organizational decision support.',
+        responsibilities: [
+            'Independently developed an end-to-end survey analytics workflow combining statistical analysis and natural language processing.',
+            'Analyzed structured and open-ended survey responses to identify priority issues.',
+            'Presented findings directly to organizational principals.',
+            'Translated quantitative and qualitative evidence into actionable recommendations concerning outreach, messaging, and resource allocation.'
+        ]
+    },
+    {
+        company: 'Morgan Stanley Smith Barney',
+        role: 'Financial Advisor Associate',
+        period: '2017 – 2018',
+        location: 'Austin, TX',
+        summary: 'Business development, client acquisition, financial analysis, and consultative sales.',
+        responsibilities: [
+            'Generated approximately a 4% prospect-to-meeting rate through cold calling, professional networking, referrals, and personal networks.',
+            'Sourced 12 prospect meetings, six of which ultimately onboarded with the team and represented more than $10 million in assets under management.',
+            'Supported the sales process from discovery through financial analysis, presentation development, objection handling, follow-up, and onboarding.',
+            'Translated portfolio construction, market risk, fees, and quantitative investment concepts into accessible language for prospects and clients.',
+            'Collaborated with financial advisors, operations, compliance, insurance, and trust specialists to support client needs and deepen relationships.'
+        ]
+    },
+    {
+        company: 'BOKF Financial',
+        role: 'Portfolio Manager I',
+        period: '2016 – 2017',
+        location: 'Houston, TX',
+        summary: 'Portfolio oversight, investment risk, governance, and trust-services operations.',
+        responsibilities: [
+            'Helped operationalize Advisor Trust Services, a business supporting internal and external financial advisors.',
+            'Helped define reporting and oversight responsibilities across the organization.',
+            'Oversaw fiduciary and investment-risk considerations across 299 portfolios representing more than $280 million in assets under administration.',
+            'Identified issues involving portfolio constraints, legal exposure, and governance requirements.'
+        ]
+    },
+    {
+        company: 'Bank of Oklahoma Securities Corporation',
+        role: 'Securities Sales Specialist',
+        period: '2014 – 2016',
+        location: 'Houston, TX',
+        summary: 'Client relationship management, investment analysis, and account expansion.',
+        responsibilities: [
+            'Supported approximately $120 million in client assets for a financial advisor.',
+            'Provided client service, trade execution, analytical support, and implementation across multiple financial products and services.',
+            'Helped persuade an existing client to consolidate an additional $15 million in assets through cost-benefit and risk analysis.',
+            'Supported client presentations and objection handling by communicating portfolio construction, Monte Carlo analysis, investment risk, pricing, and product tradeoffs.',
+            'Coordinated with advisors, portfolio managers, compliance, and senior leadership to resolve complex client and fiduciary issues.'
+        ]
+    },
+    {
+        company: 'Bank of Oklahoma, N.A.',
+        role: 'Credit Analyst II',
+        period: '2012 – 2014',
+        location: 'Houston, TX',
+        summary: 'Commercial credit analysis, financial modeling, and lending solutions.',
+        responsibilities: [
+            'Analyzed commercial credit relationships across small and middle-market businesses, municipalities, real estate development, energy, and corporate borrowers.',
+            'Supported commercial credits typically ranging from approximately $5 million to $20 million.',
+            'Worked with relationship managers, bankers, accountants, treasurers, and controllers to clarify borrower needs.',
+            'Evaluated lending solutions while balancing underwriting standards, customer requirements, and workable deal structures.'
+        ]
+    }
+];
+
+const capabilities = [
+    {
+        category: 'Business development',
+        skills: [
+            'Outbound prospecting',
+            'Pipeline generation',
+            'Consultative discovery',
+            'Objection handling',
+            'Account expansion',
+            'Relationship management',
+            'Client presentations'
+        ]
+    },
+    {
+        category: 'Artificial intelligence & technology',
+        skills: [
+            'Artificial intelligence',
+            'Machine learning',
+            'Natural language processing',
+            'Python',
+            'SQL',
+            'Human–AI interaction'
+        ]
+    },
+    {
+        category: 'Quantitative & financial analysis',
+        skills: [
+            'Bayesian statistics',
+            'Frequentist statistics',
+            'Statistical modeling',
+            'Experimental design',
+            'Financial analysis',
+            'Investment risk analysis',
+            'Monte Carlo analysis'
+        ]
+    }
+];
+
+const education = [
+    {
+        institution: 'Colorado State University',
+        degree: 'Ph.D. in Computer Science',
+        location: 'Fort Collins, CO',
+        status: 'In progress',
+        gpa: '4.0',
+        focus: 'Artificial intelligence and human–AI interaction.'
+    },
+    {
+        institution: 'New York University',
+        school: 'Tandon School of Engineering',
+        degree: 'M.S. in Mathematical Sciences',
+        location: 'New York, NY',
+        status: 'Completed',
+        focus: 'Mathematical sciences and quantitative methods.'
+    },
+    {
+        institution: 'DePaul University',
+        school: 'College of Computing and Digital Media',
+        degree: 'M.S. in Computer Science',
+        location: 'Chicago, IL',
+        status: 'Completed',
+        gpa: '3.7'
+    }
+];
+
+const resumeUrl = data.resume || '/assets/resume.pdf';
+---
+
+<Layout title="Résumé" page="Résumé">
+
+    <div class="resume-page">
+
+        <!-- Introduction -->
+
+        <section class="resume-intro">
+
+            <h1>Résumé</h1>
+
+            <p class="resume-headline">
+                Business Development · Technical Analysis · AI & Technology
+            </p>
+
+            <p class="resume-summary">
+                {summary}
+            </p>
+
+            <div class="resume-actions">
+
+                <a
+                    class="resume-primary-link"
+                    href={resumeUrl}
+                    download
+                >
+                    Download résumé ↓
+                </a>
+
+                <a
+                    href={resumeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    View PDF ↗
+                </a>
+
+                <a href="/contact/">
+                    Contact me ↗
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- Selected career highlights -->
+
+        <section class="resume-section">
+
+            <h2>Selected career highlights</h2>
+
+            <div class="resume-highlights">
+
+                {highlights.map(highlight => (
+
+                    <div class="resume-highlight">
+
+                        <div class="highlight-value">
+                            {highlight.value}
+                        </div>
+
+                        <p class="highlight-description">
+                            {highlight.description}
+                        </p>
+
+                        <span class="highlight-organization">
+                            {highlight.organization}
+                        </span>
+
+                    </div>
+
+                ))}
+
+            </div>
+
+        </section>
+
+
+        <!-- Professional experience -->
+
+        <section class="resume-section">
+
+            <div class="resume-section-heading">
+
+                <h2>Professional experience</h2>
+
+                <button
+                    id="toggle-experience"
+                    class="resume-text-button"
+                    type="button"
+                    aria-expanded="false"
+                >
+                    Expand all +
+                </button>
+
+            </div>
+
+            <div class="experience-list">
+
+                {experience.map(job => (
+
+                    <details class="experience-entry">
+
+                        <summary>
+
+                            <div class="experience-heading">
+
+                                <div class="experience-main">
+
+                                    <h3>{job.company}</h3>
+
+                                    <p class="experience-role">
+                                        {job.role}
+                                    </p>
+
+                                </div>
+
+                                <div class="experience-meta">
+
+                                    <span>{job.period}</span>
+
+                                    <span>{job.location}</span>
+
+                                </div>
+
+                                <span
+                                    class="experience-toggle"
+                                    aria-hidden="true"
+                                ></span>
+
+                            </div>
+
+                            <p class="experience-summary">
+                                {job.summary}
+                            </p>
+
+                        </summary>
+
+                        <div class="experience-content">
+
+                            <ul>
+
+                                {job.responsibilities.map(item => (
+
+                                    <li>{item}</li>
+
+                                ))}
+
+                            </ul>
+
+                        </div>
+
+                    </details>
+
+                ))}
+
+            </div>
+
+        </section>
+
+
+        <!-- Core capabilities -->
+
+        <section class="resume-section">
+
+            <h2>Core capabilities</h2>
+
+            <div class="capabilities-list">
+
+                {capabilities.map(group => (
+
+                    <div class="capability-group">
+
+                        <h3>{group.category}</h3>
+
+                        <p>
+                            {group.skills.join(' · ')}
+                        </p>
+
+                    </div>
+
+                ))}
+
+            </div>
+
+        </section>
+
+
+        <!-- Education -->
+
+        <section class="resume-section">
+
+            <h2>Education</h2>
+
+            <div class="education-list">
+
+                {education.map(item => (
+
+                    <div class="education-entry">
+
+                        <div class="education-heading">
+
+                            <div>
+
+                                <h3>{item.institution}</h3>
+
+                                {item.school && (
+
+                                    <p class="education-school">
+                                        {item.school}
+                                    </p>
+
+                                )}
+
+                            </div>
+
+                            <span class="education-location">
+                                {item.location}
+                            </span>
+
+                        </div>
+
+                        <p class="education-degree">
+                            {item.degree}
+                        </p>
+
+                        <p class="education-meta">
+
+                            {item.status}
+
+                            {item.gpa && (
+                                <span> · GPA: {item.gpa}</span>
+                            )}
+
+                        </p>
+
+                        {item.focus && (
+
+                            <p class="education-focus">
+                                {item.focus}
+                            </p>
+
+                        )}
+
+                    </div>
+
+                ))}
+
+            </div>
+
+        </section>
+
+
+        <!-- Contact -->
+
+        <section class="resume-section resume-contact">
+
+            <h2>Let's connect</h2>
+
+            <p>{data.seeking}</p>
+
+            <a href="/contact/">
+                Contact me →
+            </a>
+
+        </section>
+
+    </div>
+
+</Layout>
+
+
+<script>
+
+    const button = document.querySelector(
+        '#toggle-experience'
+    );
+
+    const entries = Array.from(
+        document.querySelectorAll<HTMLDetailsElement>(
+            '.experience-entry'
+        )
+    );
+
+    function updateButton() {
+
+        if (!button) return;
+
+        const allOpen = entries.every(
+            entry => entry.open
+        );
+
+        button.textContent = allOpen
+            ? 'Collapse all −'
+            : 'Expand all +';
+
+        button.setAttribute(
+            'aria-expanded',
+            String(allOpen)
+        );
+
+    }
+
+    button?.addEventListener('click', () => {
+
+        const shouldOpen = !entries.every(
+            entry => entry.open
+        );
+
+        entries.forEach(entry => {
+
+            entry.open = shouldOpen;
+
+        });
+
+        updateButton();
+
+    });
+
+    entries.forEach(entry => {
+
+        entry.addEventListener(
+            'toggle',
+            updateButton
+        );
+
+    });
+
+    updateButton();
+
+</script>
+
+
+<style>
+
+    .resume-page {
+        max-width: 850px;
+        margin: 0 auto;
+        padding-bottom: 40px;
+    }
+
+    .resume-intro {
+        padding: 10px 0 35px;
+    }
+
+    .resume-intro h1 {
+        margin-bottom: 12px;
+    }
+
+    .resume-headline {
+        font-size: 1rem;
+        font-weight: 500;
+        line-height: 1.6;
+    }
+
+    .resume-summary {
+        max-width: 760px;
+        line-height: 1.8;
+        margin-top: 20px;
+    }
+
+    .resume-actions {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 20px;
+        margin-top: 25px;
+        font-size: 0.9rem;
+    }
+
+    .resume-primary-link {
+        display: inline-block;
+        border: 1px solid currentColor;
+        padding: 10px 16px;
+        text-decoration: none;
+    }
+
+    .resume-primary-link:hover {
+        opacity: 0.65;
+    }
+
+    .resume-section {
+        padding: 30px 0;
+        border-top: 1px solid var(--line, #888);
+    }
+
+    .resume-section h2 {
+        font-size: 1.35rem;
+        margin: 0 0 25px;
+    }
+
+    .resume-section h3 {
+        font-size: 1rem;
+        font-weight: 600;
+        margin: 0;
+    }
+
+
+    /* Career highlights */
+
+    .resume-highlights {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 30px 40px;
+    }
+
+    .resume-highlight {
+        padding: 6px 0;
+    }
+
+    .highlight-value {
+        font-size: clamp(1.9rem, 4vw, 2.6rem);
+        font-weight: 500;
+        letter-spacing: -0.045em;
+        line-height: 1.15;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .highlight-description {
+        font-size: 0.9rem;
+        line-height: 1.6;
+        margin: 10px 0;
+    }
+
+    .highlight-organization {
+        font-size: 0.8rem;
+        opacity: 0.65;
+    }
+
+
+    /* Experience */
+
+    .resume-section-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .resume-text-button {
+        background: transparent;
+        border: none;
+        padding: 0;
+        color: inherit;
+        font: inherit;
+        font-size: 0.8rem;
+        cursor: pointer;
+        opacity: 0.7;
+    }
+
+    .resume-text-button:hover {
+        opacity: 1;
+        text-decoration: underline;
+    }
+
+    .experience-entry {
+        border-bottom: 1px solid var(--line, #888);
+    }
+
+    .experience-entry:first-child {
+        border-top: 1px solid var(--line, #888);
+    }
+
+    .experience-entry summary {
+        display: block;
+        padding: 22px 0;
+        cursor: pointer;
+        list-style: none;
+    }
+
+    .experience-entry summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .experience-heading {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto 20px;
+        align-items: start;
+        gap: 20px;
+    }
+
+    .experience-role {
+        margin: 6px 0 0;
+        font-size: 0.92rem;
+    }
+
+    .experience-meta {
+        display: flex;
+        flex-direction: column;
+        text-align: right;
+        gap: 6px;
+        font-size: 0.8rem;
+        opacity: 0.7;
+    }
+
+    .experience-toggle {
+        font-size: 1.2rem;
+        text-align: center;
+        line-height: 1;
+    }
+
+    .experience-toggle::before {
+        content: '+';
+    }
+
+    .experience-entry[open] .experience-toggle::before {
+        content: '−';
+    }
+
+    .experience-summary {
+        font-size: 0.87rem;
+        line-height: 1.6;
+        opacity: 0.75;
+        margin: 12px 35px 0 0;
+    }
+
+    .experience-content {
+        padding: 0 25px 20px 0;
+    }
+
+    .experience-content ul {
+        padding-left: 20px;
+        margin: 0;
+    }
+
+    .experience-content li {
+        font-size: 0.92rem;
+        line-height: 1.75;
+        margin-bottom: 10px;
+        padding-left: 4px;
+    }
+
+    .experience-entry summary:hover h3 {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+    }
+
+
+    /* Capabilities */
+
+    .capabilities-list {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    .capability-group p {
+        margin: 9px 0 0;
+        font-size: 0.92rem;
+        line-height: 1.9;
+        opacity: 0.85;
+    }
+
+
+    /* Education */
+
+    .education-entry {
+        padding: 24px 0;
+        border-bottom: 1px solid var(--line, #888);
+    }
+
+    .education-entry:first-child {
+        padding-top: 0;
+    }
+
+    .education-entry:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+    }
+
+    .education-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 20px;
+    }
+
+    .education-school {
+        font-size: 0.85rem;
+        opacity: 0.7;
+        margin: 5px 0;
+    }
+
+    .education-location {
+        font-size: 0.8rem;
+        opacity: 0.7;
+        text-align: right;
+    }
+
+    .education-degree {
+        font-size: 0.95rem;
+        margin: 10px 0 5px;
+    }
+
+    .education-meta {
+        font-size: 0.8rem;
+        opacity: 0.7;
+        margin: 0;
+    }
+
+    .education-focus {
+        font-size: 0.9rem;
+        line-height: 1.7;
+        margin: 12px 0 0;
+    }
+
+
+    /* Contact */
+
+    .resume-contact p {
+        line-height: 1.7;
+        margin-bottom: 20px;
+    }
+
+
+    /* Mobile */
+
+    @media (max-width: 600px) {
+
+        .resume-intro {
+            padding-top: 0;
+        }
+
+        .resume-highlights {
+            gap: 24px 20px;
+        }
+
+        .highlight-description {
+            font-size: 0.82rem;
+        }
+
+        .highlight-organization {
+            font-size: 0.75rem;
+        }
+
+        .experience-heading {
+            grid-template-columns: minmax(0, 1fr) 20px;
+            gap: 8px 12px;
+        }
+
+        .experience-main {
+            grid-column: 1;
+            grid-row: 1;
+        }
+
+        .experience-toggle {
+            grid-column: 2;
+            grid-row: 1;
+        }
+
+        .experience-meta {
+            grid-column: 1;
+            grid-row: 2;
+            text-align: left;
+            flex-direction: row;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .experience-summary {
+            margin-right: 0;
+        }
+
+        .experience-content {
+            padding-right: 0;
+        }
+
+        .education-heading {
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .education-location {
+            text-align: left;
+        }
+
+        .resume-actions {
+            gap: 15px;
+        }
+
+    }
+
+</style>

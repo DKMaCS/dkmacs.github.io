@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Astro generated files
+dist/
+.astro/
+
+# Environment variables
+.env
+.env.*
+
+# IDE configuration
+.idea/
+.vscode/
+
+# Private maintenance documentation
+/README.md
+/MAINTENANCE.md
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Log files
+*.log
+
+# R session history
+.Rhistory

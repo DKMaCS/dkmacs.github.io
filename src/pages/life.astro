@@ -1,0 +1,1146 @@
+
+---
+import data from '../data/content.json';
+import Layout from '../layouts/Layout.astro';
+
+const posts = [...data.posts].sort((a,b) => b.date.localeCompare(a.date));
+const collections = [...data.collections].sort((a,b) => Number(b.featured) - Number(a.featured));
+const externalTypes = ['youtube', 'instagram', 'vimeo', 'spotify', 'link'];
+const categories = ['All', ...new Set([...posts, ...collections].map(p => p.category))];
+---
+
+<Layout title="Life" page="Life">
+
+    <section id="life" class="section">
+
+        <div class="sectionhead">
+            <div><h2>Life</h2></div>
+        </div>
+
+        <div class="filters" aria-label="Filter posts and collections">
+            {categories.map((cat, i) => (
+                <button
+                    class:list={['filter', {'active': i === 0}]}
+                    data-filter={cat}
+                    aria-pressed={i === 0 ? 'true' : 'false'}
+                >
+                    {cat}
+                </button>
+            ))}
+        </div>
+
+        <div id="overview">
+
+            <div id="collection-section" class="collection-section">
+
+                <div class="feed-heading">
+                    <h3>Collections</h3>
+                </div>
+
+                <div class="collection-grid">
+
+                    {collections.map(c => (
+                        <a
+                            class="collection-card"
+                            href={'#collection-' + c.id}
+                            data-collection={c.id}
+                            data-category={c.category}
+                        >
+
+                            <div class="collection-cover">
+                                <img src={c.cover} alt="" loading="lazy"/>
+                            </div>
+
+                            <div class="collection-copy">
+                                <div>
+                                    <h3>{c.title}</h3>
+                                    <small>
+                                        {posts.filter(p => p.collection === c.id).length} posts · {c.status}
+                                    </small>
+                                </div>
+                            </div>
+
+                        </a>
+                    ))}
+
+                </div>
+
+            </div>
+
+            <div class="feed-heading">
+                <h3>Latest posts</h3>
+                <span class="muted">Newest first</span>
+            </div>
+
+        </div>
+
+        <div id="collection-view" hidden>
+
+            <a
+                href="#life"
+                id="back-collections"
+                class="secondary"
+            >
+                ← Back to all collections
+            </a>
+
+            <div class="collection-detail">
+
+                <img id="collection-image" alt=""/>
+
+                <div>
+                    <p id="collection-meta" class="eyebrow"></p>
+                    <h3 id="collection-title"></h3>
+                    <p id="collection-description"></p>
+
+                    <button class="secondary" id="share-collection">
+                        Copy collection link
+                    </button>
+
+                    <span id="collection-share-status" role="status"></span>
+                </div>
+
+            </div>
+
+            <div class="feed-heading">
+                <h3>Collection posts</h3>
+                <span class="muted">Newest first</span>
+            </div>
+
+        </div>
+
+        <div class="feed">
+
+            {posts.map((p, i) => (
+
+                <button
+                    class="post"
+                    data-index={i}
+                    data-category={p.category}
+                    aria-label={'Open ' + p.title}
+                >
+
+                    {p.cover ? (
+
+                        <img src={p.cover} alt="" loading="lazy"/>
+
+                    ) : p.media[0].type === 'video' ? (
+
+                        <video
+                            src={p.media[0].src}
+                            muted
+                            preload="metadata"
+                            playsinline
+                        />
+
+                    ) : externalTypes.includes(p.media[0].type) ? (
+
+                        <span class="external-cover">
+
+                            <span aria-hidden="true">
+                                {p.media[0].type === 'link' ? '↗' : '▶'}
+                            </span>
+
+                            <small>{p.media[0].type}</small>
+
+                        </span>
+
+                    ) : (
+
+                        <img
+                            src={p.media[0].src}
+                            alt={p.media[0].alt}
+                            loading="lazy"
+                        />
+
+                    )}
+
+                    {externalTypes.includes(p.media[0].type) && (
+                        <span class="platform-badge">
+                            {p.media[0].type}
+                        </span>
+                    )}
+
+                    <span class="post-overlay">
+                        <small>{p.date} · {p.category}</small>
+                        <strong>{p.title}</strong>
+                        <span>↗</span>
+                    </span>
+
+                    {p.media.length > 1 && (
+                        <span class="media-badge">
+                            ▣ {p.media.length}
+                        </span>
+                    )}
+
+                </button>
+
+            ))}
+
+        </div>
+
+        <p id="empty-feed" class="muted" hidden>
+            No posts here yet.
+        </p>
+
+    </section>
+
+    <!-- Post viewer -->
+
+    <dialog id="gallery">
+
+        <div class="gallery-head">
+
+            <span id="post-category" class="eyebrow"></span>
+
+            <button id="close" aria-label="Close post">
+                ×
+            </button>
+
+        </div>
+
+        <div id="media"></div>
+
+        <div class="media-controls">
+
+            <button id="media-prev" aria-label="Previous media">
+                ←
+            </button>
+
+            <span id="media-count"></span>
+
+            <button id="media-next" aria-label="Next media">
+                →
+            </button>
+
+        </div>
+
+        <div class="gallery-copy">
+
+            <h2 id="post-title"></h2>
+
+            <p id="post-date" class="muted"></p>
+
+            <p id="post-caption"></p>
+
+            <button id="share" class="secondary">
+                Copy post link
+            </button>
+
+            <span id="share-status" role="status"></span>
+
+        </div>
+
+        <div class="gallery-nav">
+
+            <button id="prev">← Previous post</button>
+
+            <button id="next">Next post →</button>
+
+        </div>
+
+    </dialog>
+
+
+    <script define:vars={{posts, collections}}>
+
+        const $ = s => document.querySelector(s);
+
+        const all = s => Array.from(document.querySelectorAll(s));
+
+        let filter = 'All';
+        let current = 0;
+        let mediaIndex = 0;
+        let activeCollection = null;
+
+        const dialog = $('#gallery');
+
+
+        // Filtering and collections
+
+        const visible = () => posts
+            .map((p, i) => ({p, i}))
+            .filter(({p}) =>
+                activeCollection
+                    ? p.collection === activeCollection
+                    : filter === 'All' || p.category === filter
+            )
+            .map(({i}) => i);
+
+
+        function updateFeed() {
+
+            const c = collections.find(
+                c => c.id === activeCollection
+            );
+
+            $('#overview').hidden = !!c;
+            $('#collection-view').hidden = !c;
+            $('.filters').hidden = !!c;
+
+            all('.filter').forEach(b => {
+
+                const on = b.dataset.filter === filter;
+
+                b.classList.toggle('active', on);
+                b.setAttribute('aria-pressed', String(on));
+
+            });
+
+            all('.collection-card').forEach(b => {
+
+                b.hidden =
+                    filter !== 'All' &&
+                    b.dataset.category !== filter;
+
+            });
+
+            $('#collection-section').hidden =
+                !all('.collection-card').some(b => !b.hidden);
+
+            const v = visible();
+
+            all('.post').forEach(b => {
+
+                b.hidden = !v.includes(Number(b.dataset.index));
+
+            });
+
+            $('#empty-feed').hidden = v.length > 0;
+
+            if (c) {
+
+                $('#collection-image').src = c.cover;
+
+                $('#collection-meta').textContent =
+                    c.category + ' / ' +
+                    c.status + ' / ' +
+                    v.length + ' posts';
+
+                $('#collection-title').textContent = c.title;
+
+                $('#collection-description').textContent =
+                    c.description;
+
+                $('#collection-share-status').textContent = '';
+
+            }
+
+        }
+
+
+        all('.filter').forEach(b => {
+
+            b.addEventListener('click', () => {
+
+                filter = b.dataset.filter;
+                activeCollection = null;
+
+                updateFeed();
+
+            });
+
+        });
+
+
+        $('#share-collection').onclick = async () => {
+
+            try {
+
+                await navigator.clipboard.writeText(location.href);
+
+                $('#collection-share-status').textContent =
+                    ' Link copied';
+
+            } catch {
+
+                $('#collection-share-status').textContent =
+                    ' Copy the URL from your address bar.';
+
+            }
+
+        };
+
+
+        // External media URL handling
+
+        function embedInfo(m) {
+
+            let u;
+
+            try {
+
+                u = new URL(m.src);
+
+                if (u.protocol !== 'https:') return null;
+
+            } catch {
+
+                return null;
+
+            }
+
+            const h = u.hostname.toLowerCase();
+
+            const parts = u.pathname.split('/').filter(Boolean);
+
+            const valid = (x, re) =>
+                typeof x === 'string' && re.test(x);
+
+
+            // YouTube
+
+            if (m.type === 'youtube') {
+
+                let id = h === 'youtu.be'
+                    ? parts[0]
+                    : [
+                        'youtube.com',
+                        'www.youtube.com',
+                        'm.youtube.com',
+                        'www.youtube-nocookie.com'
+                    ].includes(h)
+                        ? (
+                            parts[0] === 'watch'
+                                ? u.searchParams.get('v')
+                                : ['shorts', 'embed', 'live'].includes(parts[0])
+                                    ? parts[1]
+                                    : null
+                        )
+                        : null;
+
+                if (valid(id, /^[A-Za-z0-9_-]{11}$/)) {
+
+                    return {
+                        url: 'https://www.youtube-nocookie.com/embed/' + id,
+                        shape: parts[0] === 'shorts'
+                            ? 'vertical'
+                            : 'wide'
+                    };
+
+                }
+
+            }
+
+
+            // Instagram
+
+            if (
+                m.type === 'instagram' &&
+                ['instagram.com', 'www.instagram.com'].includes(h) &&
+                ['p', 'reel', 'tv'].includes(parts[0]) &&
+                valid(parts[1], /^[A-Za-z0-9_-]+$/)
+            ) {
+
+                return {
+                    permalink:
+                        'https://www.instagram.com/' +
+                        parts[0] + '/' +
+                        parts[1] + '/',
+                    shape: 'instagram'
+                };
+
+            }
+
+
+            // Vimeo
+
+            if (
+                m.type === 'vimeo' &&
+                [
+                    'vimeo.com',
+                    'www.vimeo.com',
+                    'player.vimeo.com'
+                ].includes(h)
+            ) {
+
+                const id = parts[0] === 'video'
+                    ? parts[1]
+                    : parts[0];
+
+                if (valid(id, /^\d+$/)) {
+
+                    return {
+                        url: 'https://player.vimeo.com/video/' + id,
+                        shape: 'wide'
+                    };
+
+                }
+
+            }
+
+
+            // Spotify
+
+            if (
+                m.type === 'spotify' &&
+                h === 'open.spotify.com'
+            ) {
+
+                const p = parts[0] === 'embed'
+                    ? parts.slice(1)
+                    : parts;
+
+                if (
+                    [
+                        'track',
+                        'album',
+                        'playlist',
+                        'episode',
+                        'show',
+                        'artist'
+                    ].includes(p[0]) &&
+                    valid(p[1], /^[A-Za-z0-9]+$/)
+                ) {
+
+                    return {
+                        url:
+                            'https://open.spotify.com/embed/' +
+                            p[0] + '/' + p[1],
+                        shape: 'spotify'
+                    };
+
+                }
+
+            }
+
+            return null;
+
+        }
+
+
+        // Official Instagram embedding script
+
+        let instagramScriptPromise;
+
+
+        function loadInstagramScript() {
+
+            if (window.instgrm?.Embeds?.process) {
+
+                return Promise.resolve();
+
+            }
+
+            if (!instagramScriptPromise) {
+
+                instagramScriptPromise = new Promise((resolve, reject) => {
+
+                    const script = document.createElement('script');
+
+                    script.src = 'https://www.instagram.com/embed.js';
+
+                    script.async = true;
+
+                    const timer = setTimeout(() => {
+
+                        script.remove();
+
+                        reject(
+                            new Error('Instagram script timed out')
+                        );
+
+                    }, 12000);
+
+
+                    script.onload = () => {
+
+                        clearTimeout(timer);
+
+                        if (window.instgrm?.Embeds?.process) {
+
+                            resolve();
+
+                        } else {
+
+                            reject(
+                                new Error('Instagram embed API unavailable')
+                            );
+
+                        }
+
+                    };
+
+
+                    script.onerror = () => {
+
+                        clearTimeout(timer);
+
+                        script.remove();
+
+                        reject(
+                            new Error('Instagram script blocked')
+                        );
+
+                    };
+
+                    document.head.append(script);
+
+                }).catch(error => {
+
+                    instagramScriptPromise = undefined;
+
+                    throw error;
+
+                });
+
+            }
+
+            return instagramScriptPromise;
+
+        }
+
+
+        // Render Instagram using its official embed mechanism
+
+        function renderInstagram(panel, info, note) {
+
+            const host = document.createElement('div');
+
+            host.className = 'instagram-host';
+
+
+            const block = document.createElement('blockquote');
+
+            block.className = 'instagram-media';
+
+            block.setAttribute(
+                'data-instgrm-permalink',
+                info.permalink
+            );
+
+            block.setAttribute(
+                'data-instgrm-version',
+                '14'
+            );
+
+            block.style.cssText = `
+                background: #fff;
+                color: #222;
+                border: 0;
+                margin: 0 auto;
+                width: 100%;
+                max-width: 540px;
+                min-width: 0;
+                padding: 12px;
+                box-sizing: border-box;
+            `;
+
+
+            const fallback = document.createElement('a');
+
+            fallback.href = info.permalink;
+
+            fallback.target = '_blank';
+
+            fallback.rel = 'noopener noreferrer';
+
+            fallback.textContent = 'View post on Instagram';
+
+
+            block.append(fallback);
+
+            host.append(block);
+
+            panel.append(host);
+
+
+            note.textContent =
+                'Loading Instagram… If the post stays blank, use Open original below.';
+
+
+            requestAnimationFrame(async () => {
+
+                try {
+
+                    await loadInstagramScript();
+
+                    if (!host.isConnected) return;
+
+                    window.instgrm.Embeds.process();
+
+                    note.textContent =
+                        'Instagram may restrict embedded content. If the post stays blank, open the original below.';
+
+                } catch (error) {
+
+                    if (!host.isConnected) return;
+
+                    note.textContent =
+                        'Instagram could not load. Your browser may be blocking it. Open the original below.';
+
+                    console.warn('Instagram embedding error:', error);
+
+                }
+
+            });
+
+        }
+
+
+        // Main media renderer
+
+        function renderMedia() {
+
+            const m = posts[current].media[mediaIndex];
+
+            const root = $('#media');
+
+            root.replaceChildren();
+
+
+            const external = [
+                'youtube',
+                'instagram',
+                'vimeo',
+                'spotify',
+                'link'
+            ].includes(m.type);
+
+
+            if (external) {
+
+                const panel = document.createElement('div');
+
+                panel.className = 'embed-panel';
+
+
+                const info = embedInfo(m);
+
+                const note = document.createElement('p');
+
+                note.className = 'embed-note';
+
+
+                // Instagram loads automatically
+
+                if (info && m.type === 'instagram') {
+
+                    renderInstagram(panel, info, note);
+
+
+                // Other embedded media
+
+                } else if (info) {
+
+                    const load = document.createElement('button');
+
+                    load.className = 'embed-load';
+
+                    load.textContent =
+                        '▶ Load ' + m.type + ' player';
+
+                    note.textContent =
+                        'Loading connects to ' +
+                        m.type +
+                        ' and may allow third-party cookies.';
+
+
+                    load.onclick = () => {
+
+                        const frame = document.createElement('iframe');
+
+                        frame.className =
+                            'external-frame ' + info.shape;
+
+                        frame.title =
+                            m.alt ||
+                            posts[current].title + ' — ' + m.type;
+
+                        frame.allow =
+                            'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen';
+
+                        frame.allowFullscreen = true;
+
+                        frame.referrerPolicy =
+                            'strict-origin-when-cross-origin';
+
+                        frame.src = info.url;
+
+                        load.replaceWith(frame);
+
+                        note.textContent =
+                            'If the embed is unavailable, open the original below.';
+
+                    };
+
+                    panel.append(load);
+
+
+                // Ordinary external links
+
+                } else {
+
+                    const title = document.createElement('h3');
+
+                    title.textContent =
+                        m.alt ||
+                        m.title ||
+                        'External content';
+
+                    panel.append(title);
+
+                    note.textContent =
+                        m.type === 'link'
+                            ? (
+                                m.description ||
+                                'Visit the original page to explore this content.'
+                            )
+                            : 'This URL is not a supported embed format.';
+
+                }
+
+
+                panel.append(note);
+
+
+                // Fallback link
+
+                try {
+
+                    const u = new URL(m.src);
+
+                    if (['https:', 'http:'].includes(u.protocol)) {
+
+                        const link = document.createElement('a');
+
+                        link.className = 'secondary';
+
+                        link.href = u.href;
+
+                        link.target = '_blank';
+
+                        link.rel = 'noopener noreferrer';
+
+                        link.textContent = 'Open original ↗';
+
+                        panel.append(link);
+
+                    }
+
+                } catch {}
+
+
+                root.append(panel);
+
+
+            // Local images and videos
+
+            } else {
+
+                const el = document.createElement(
+                    m.type === 'video' ? 'video' : 'img'
+                );
+
+                el.src = m.src;
+
+                if (m.type === 'video') {
+
+                    el.controls = true;
+
+                    el.playsInline = true;
+
+                } else {
+
+                    el.alt = m.alt || posts[current].title;
+
+                }
+
+                root.append(el);
+
+            }
+
+
+            $('.media-controls').hidden =
+                posts[current].media.length < 2;
+
+
+            $('#media-count').textContent =
+                `${mediaIndex + 1} / ${posts[current].media.length}`;
+
+        }
+
+
+        // Open a post
+
+        function openPost(i) {
+
+            current = i;
+
+            mediaIndex = 0;
+
+            const p = posts[i];
+
+            $('#post-category').textContent = p.category;
+
+            $('#post-title').textContent = p.title;
+
+            $('#post-date').textContent = p.date;
+
+            $('#post-caption').textContent = p.caption;
+
+            $('#share-status').textContent = '';
+
+
+            if (!dialog.open) {
+
+                dialog.showModal();
+
+            }
+
+
+            renderMedia();
+
+
+            history.replaceState(
+                null,
+                '',
+                '#' +
+                (
+                    activeCollection
+                        ? 'collection-' + activeCollection + '/'
+                        : ''
+                ) +
+                'post-' +
+                p.id
+            );
+
+        }
+
+
+        // Post navigation
+
+        function step(n) {
+
+            const v = visible();
+
+            if (!v.length) return;
+
+            const pos = v.indexOf(current);
+
+            openPost(
+                v[(pos + n + v.length) % v.length]
+            );
+
+        }
+
+
+        // Media navigation within a post
+
+        function mediaStep(n) {
+
+            const len = posts[current].media.length;
+
+            if (!len) return;
+
+            mediaIndex = (mediaIndex + n + len) % len;
+
+            renderMedia();
+
+        }
+
+
+        all('.post').forEach(b => {
+
+            b.addEventListener('click', () => {
+
+                openPost(Number(b.dataset.index));
+
+            });
+
+        });
+
+
+        $('#close').onclick = () => dialog.close();
+
+        $('#prev').onclick = () => step(-1);
+
+        $('#next').onclick = () => step(1);
+
+        $('#media-prev').onclick = () => mediaStep(-1);
+
+        $('#media-next').onclick = () => mediaStep(1);
+
+
+        dialog.addEventListener('click', e => {
+
+            if (e.target === dialog) {
+
+                dialog.close();
+
+            }
+
+        });
+
+
+        dialog.addEventListener('close', () => {
+
+            if (dialog.open) return;
+
+            $('#media').replaceChildren();
+
+            if (!location.hash.includes('post-')) return;
+
+            history.replaceState(
+                null,
+                '',
+                '#' +
+                (
+                    activeCollection
+                        ? 'collection-' + activeCollection
+                        : 'life'
+                )
+            );
+
+        });
+
+
+        dialog.addEventListener('keydown', e => {
+
+            if (
+                ['VIDEO', 'INPUT', 'TEXTAREA', 'IFRAME']
+                    .includes(e.target.tagName)
+            ) return;
+
+            if (e.key === 'ArrowLeft') step(-1);
+
+            if (e.key === 'ArrowRight') step(1);
+
+        });
+
+
+        // Share post
+
+        $('#share').onclick = async () => {
+
+            try {
+
+                await navigator.clipboard.writeText(location.href);
+
+                $('#share-status').textContent = 'Link copied';
+
+            } catch {
+
+                $('#share-status').textContent =
+                    'Copy the URL from your address bar.';
+
+            }
+
+        };
+
+
+        // Handle direct post and collection URLs
+
+        function route() {
+
+            let hash;
+
+            try {
+
+                hash = decodeURIComponent(
+                    location.hash.slice(1)
+                );
+
+            } catch {
+
+                hash = 'life';
+
+            }
+
+
+            const match = hash.match(
+                /^collection-([^/]+)(?:\/post-(.+))?$/
+            );
+
+
+            const postId = match
+                ? match[2]
+                : hash.startsWith('post-')
+                    ? hash.slice(5)
+                    : null;
+
+
+            activeCollection =
+                match &&
+                collections.some(c => c.id === match[1])
+                    ? match[1]
+                    : null;
+
+
+            const i = posts.findIndex(p => p.id === postId);
+
+
+            if (
+                i >= 0 &&
+                !activeCollection &&
+                filter !== 'All' &&
+                posts[i].category !== filter
+            ) {
+
+                filter = 'All';
+
+            }
+
+
+            updateFeed();
+
+
+            if (i >= 0 && visible().includes(i)) {
+
+                openPost(i);
+
+            } else if (dialog.open) {
+
+                dialog.close();
+
+            }
+
+
+            if (match || i >= 0) {
+
+                $('#life').scrollIntoView({
+                    block: 'start'
+                });
+
+            }
+
+        }
+
+
+        addEventListener('hashchange', route);
+
+        route();
+
+    </script>
+
+
+    <style is:global>
+
+        #gallery .instagram-host {
+            width: 100%;
+            max-width: 540px;
+            margin: 0 auto;
+            min-width: 0;
+            overflow-x: auto;
+        }
+
+        #gallery .instagram-host iframe {
+            display: block;
+            width: 100% !important;
+            max-width: 100% !important;
+            min-width: 0 !important;
+            max-height: none !important;
+            aspect-ratio: auto !important;
+        }
+
+        #gallery .instagram-host blockquote {
+            text-align: center;
+        }
+
+        #gallery .instagram-host blockquote a {
+            color: #222;
+        }
+
+    </style>
+
+</Layout>

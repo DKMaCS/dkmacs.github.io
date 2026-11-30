@@ -1,0 +1,169 @@
+
+---
+import data from '../data/content.json';
+import '../style.css';
+
+const { title, page } = Astro.props;
+
+const links = [
+    ['Home', '/'],
+    ['Résumé', '/resume/'],
+    ['Accomplishments', '/accomplishments/'],
+    ['Life', '/life/'],
+    ['Contact', '/contact/']
+];
+
+const socials = [
+    { label: 'GitHub', url: data.socials.github },
+    { label: 'LinkedIn', url: data.socials.linkedin },
+    { label: 'Instagram', url: data.socials.instagram },
+    { label: 'YouTube', url: data.socials.youtube }
+].filter(social => social.url);
+
+const pageTitle = `${title} · ${data.name}`;
+const canonicalURL = Astro.site
+    ? new URL(Astro.url.pathname, Astro.site)
+    : undefined;
+
+const previewImage = Astro.site
+    ? new URL(data.portrait, Astro.site)
+    : data.portrait;
+---
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1"
+    />
+
+    <meta name="description" content={data.bio} />
+    <meta name="author" content={data.name} />
+
+    <title>{pageTitle}</title>
+
+    {canonicalURL && (
+        <link rel="canonical" href={canonicalURL} />
+    )}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={data.bio} />
+    <meta property="og:image" content={previewImage} />
+    <meta property="og:site_name" content={data.name} />
+
+    {canonicalURL && (
+        <meta property="og:url" content={canonicalURL} />
+    )}
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={data.bio} />
+    <meta name="twitter:image" content={previewImage} />
+
+    <script is:inline>
+        try {
+            document.documentElement.dataset.theme =
+                localStorage.getItem('theme') ||
+                (
+                    matchMedia('(prefers-color-scheme: dark)').matches
+                        ? 'dark'
+                        : 'light'
+                );
+        } catch {}
+    </script>
+</head>
+
+<body>
+
+    <header>
+        <nav class="shell">
+
+            <a class="brand" href="/">
+                {data.name}
+            </a>
+
+            <div class="navlinks">
+                {links.map(([label, url]) => (
+                    <a
+                        href={url}
+                        aria-current={page === label ? 'page' : undefined}
+                    >
+                        {label}
+                    </a>
+                ))}
+            </div>
+
+            <button
+                id="theme"
+                aria-label="Toggle color theme"
+                title="Toggle color theme"
+            >
+                ◐
+            </button>
+
+        </nav>
+    </header>
+
+    <main class="shell page">
+        <slot />
+    </main>
+
+    <footer class="shell">
+
+        <span>
+            © {new Date().getFullYear()} {data.name}
+        </span>
+
+        <div class="footer-socials">
+            {socials.map(social => (
+                <a
+                    href={social.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    {social.label} ↗
+                </a>
+            ))}
+        </div>
+
+    </footer>
+
+    <script is:inline>
+        document.querySelector('#theme').onclick = () => {
+
+            const theme =
+                document.documentElement.dataset.theme === 'dark'
+                    ? 'light'
+                    : 'dark';
+
+            document.documentElement.dataset.theme = theme;
+
+            try {
+                localStorage.setItem('theme', theme);
+            } catch {}
+
+        };
+    </script>
+
+</body>
+</html>
+
+<style>
+    .footer-socials {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 16px;
+    }
+
+    @media (max-width: 600px) {
+        .footer-socials {
+            gap: 10px;
+        }
+    }
+</style>

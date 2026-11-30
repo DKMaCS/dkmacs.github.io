@@ -1,0 +1,231 @@
+
+---
+import Layout from '../layouts/Layout.astro';
+import data from '../data/content.json';
+
+const recent = [...data.posts]
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .slice(0, 3);
+
+const socials = [
+    { label: 'GitHub', url: data.socials.github },
+    { label: 'LinkedIn', url: data.socials.linkedin },
+    { label: 'Instagram', url: data.socials.instagram },
+    { label: 'YouTube', url: data.socials.youtube },
+    {
+        label: 'Email',
+        url: data.socials.email
+            ? `mailto:${data.socials.email}`
+            : ''
+    }
+].filter(social => social.url);
+---
+
+<Layout title="Home" page="Home">
+
+    <section class="home-intro">
+
+        <div>
+
+            <h1>Hi, I'm {data.firstName}.</h1>
+
+            <p>{data.bio}</p>
+
+            <p class="muted">
+                Based in {data.location}.
+            </p>
+
+            <div class="home-links">
+
+                <a href="/resume/">Résumé ↗</a>
+                <a href="/contact/">Contact me ↗</a>
+
+                {socials.map(social => (
+                    <a
+                        href={social.url}
+                        target={social.label === 'Email' ? undefined : '_blank'}
+                        rel="noopener noreferrer"
+                    >
+                        {social.label} ↗
+                    </a>
+                ))}
+
+            </div>
+
+        </div>
+
+        <img
+            class="home-portrait"
+            src={data.portrait}
+            alt={`Portrait of ${data.name}`}
+        />
+
+    </section>
+
+    <section class="home-section">
+
+        <h2>Currently</h2>
+
+        <p>{data.seeking}</p>
+
+        {data.currently.map(activity => (
+            <p>{activity}</p>
+        ))}
+
+    </section>
+
+    <section class="home-section">
+
+        <div class="sectionhead">
+            <h2>Life lately</h2>
+            <a href="/life/">View all →</a>
+        </div>
+
+        <div class="home-post-grid">
+
+            {recent.map(p => (
+                <a
+                    class="home-post"
+                    href={'/life/#post-' + p.id}
+                >
+
+                    <div class="home-thumbnail">
+
+                        {p.cover ||
+                        (p.media[0] &&
+                        (!p.media[0].type ||
+                         p.media[0].type === 'image')) ? (
+
+                            <img
+                                src={p.cover || p.media[0]?.src}
+                                alt={p.media[0]?.alt || p.title}
+                            />
+
+                        ) : (
+
+                            <div class="home-media-placeholder">
+                                ▶
+                            </div>
+
+                        )}
+
+                    </div>
+
+                    <span class="home-caption">
+                        {p.title}
+                    </span>
+
+                </a>
+            ))}
+
+        </div>
+
+    </section>
+
+</Layout>
+
+<style>
+
+    .home-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+
+    .home-post-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        align-items: start;
+    }
+
+    .home-post {
+        display: block;
+        min-width: 0;
+        width: 100%;
+        color: inherit;
+        text-decoration: none;
+    }
+
+    .home-thumbnail {
+        position: relative;
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1 / 1;
+        overflow: hidden;
+        box-sizing: border-box;
+        background: var(--panel, #eeeeee);
+    }
+
+    .home-thumbnail > img,
+    .home-thumbnail > .home-media-placeholder {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        box-sizing: border-box;
+    }
+
+    .home-thumbnail > img {
+        display: block;
+        object-fit: cover;
+        transition: transform 0.2s ease;
+    }
+
+    .home-media-placeholder {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--panel, #eeeeee);
+        color: var(--ink, #333333);
+        font-size: 2rem;
+    }
+
+    .home-caption {
+        display: block;
+        margin-top: 7px;
+        font-size: 0.85rem;
+        line-height: 1.4;
+    }
+
+    .home-post:hover .home-thumbnail > img {
+        transform: scale(1.035);
+    }
+
+    .home-post:hover .home-caption {
+        text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+
+        .home-post-grid {
+            gap: 6px;
+        }
+
+        .home-caption {
+            font-size: 0.75rem;
+        }
+
+        .home-links {
+            gap: 12px;
+        }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+        .home-thumbnail > img {
+            transition: none;
+        }
+
+        .home-post:hover .home-thumbnail > img {
+            transform: none;
+        }
+
+    }
+
+</style>
