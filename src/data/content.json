@@ -158,8 +158,9 @@
       "id": "lisbon-friends",
       "category": "Travel",
       "date": "2026-08-20",
-      "title": "Travel memories",
-      "caption": "A few moments from my travels.",
+      "title": "Lisbon's VIP",
+      "caption": "Always meeting the greatest people.",
+      "cover": "/assets/lisbon_friends.jpg",
       "media": [
         {
           "type": "instagram",
