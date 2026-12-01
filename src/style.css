@@ -109,3 +109,19 @@ body > header {
     margin-bottom: 24px;
     box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
 }
+
+:root[data-theme="light"] footer {
+  background-color: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(6px);
+  border-radius: 12px;
+  padding: 16px 20px;
+}
+
+:root[data-theme="light"] footer,
+:root[data-theme="light"] footer a {
+  color: #1f2937;
+}
+
+:root[data-theme="light"] footer a:hover {
+  color: #2563eb;
+}
