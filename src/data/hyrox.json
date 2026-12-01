@@ -1,0 +1,94 @@
+{
+  "race": {
+    "name": "HYROX Portland",
+    "date": "2027-05-23",
+    "division": "Men's Open",
+    "targetMinutes": 90,
+    "stretchTargetMinutes": 75,
+    "status": "Training"
+  },
+  "training": {
+    "startDate": "2026-11-28",
+    "phase": "Aerobic Base",
+    "weekly": []
+  },
+  "strava": {
+    "athleteId": "1217617932",
+    "profileUrl": "https://www.strava.com/athletes/1217617932",
+    "activityFeedUrl": "https://www.strava.com/athletes/1217617932/latest-rides/7ec96433c258adfeec36a7f1d2c660e84204654b",
+    "activitySummaryUrl": "https://www.strava.com/athletes/1217617932/activity-summary/7ec96433c258adfeec36a7f1d2c660e84204654b"
+  },
+  "stations": [
+    {
+      "name": "SkiErg",
+      "distance": "1000 m",
+      "bestSeconds": null
+    },
+    {
+      "name": "Sled Push",
+      "distance": "50 m",
+      "bestSeconds": null
+    },
+    {
+      "name": "Sled Pull",
+      "distance": "50 m",
+      "bestSeconds": null
+    },
+    {
+      "name": "Burpee Broad Jumps",
+      "distance": "80 m",
+      "bestSeconds": null
+    },
+    {
+      "name": "Row",
+      "distance": "1000 m",
+      "bestSeconds": null
+    },
+    {
+      "name": "Farmers Carry",
+      "distance": "200 m",
+      "bestSeconds": null
+    },
+    {
+      "name": "Sandbag Lunges",
+      "distance": "100 m",
+      "bestSeconds": null
+    },
+    {
+      "name": "Wall Balls",
+      "distance": "100 reps",
+      "bestSeconds": null
+    }
+  ],
+  "milestones": [
+    {
+      "title": "Run 1 km continuously",
+      "completed": false
+    },
+    {
+      "title": "Run 3 km continuously",
+      "completed": false
+    },
+    {
+      "title": "Run 5 km continuously",
+      "completed": false
+    },
+    {
+      "title": "Complete half HYROX simulation",
+      "completed": false
+    },
+    {
+      "title": "Complete full HYROX simulation",
+      "completed": false
+    },
+    {
+      "title": "Finish first HYROX race",
+      "completed": false
+    },
+    {
+      "title": "Achieve sub-90 finish",
+      "completed": false
+    }
+  ],
+  "simulations": []
+}

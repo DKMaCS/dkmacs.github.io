@@ -156,6 +156,7 @@
 
     {
       "id": "lisbon-friends",
+      "locations": ["lisbon"],
       "category": "Travel",
       "date": "2026-08-20",
       "title": "Lisbon's VIP",
@@ -174,6 +175,7 @@
     {
 
         "id": "lisbon-trip",
+        "locations": ["lisbon"],
         "category": "Travel",
         "date": "2026-08-20",
         "title": "Lisbon, Portugal",

@@ -6,7 +6,7 @@
     "icon": "brain",
     "color": "#7795da",
     "status": "Ongoing",
-    "url": ""
+    "url": "/accomplishments/"
   },
   {
     "category": "Athletics",
@@ -15,7 +15,7 @@
     "icon": "timer",
     "color": "#dc8650",
     "status": "In training",
-    "url": ""
+    "url": "/hyrox/"
   },
   {
     "category": "Adventure",
@@ -24,7 +24,7 @@
     "icon": "compass",
     "color": "#55a78b",
     "status": "Exploring",
-    "url": ""
+    "url": "/travel/"
   },
   {
     "category": "Professional",

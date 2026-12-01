@@ -5,16 +5,21 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview"
+    "build": "astro build && node scripts/build-knowledge.mjs",
+    "preview": "astro preview",
+    "astro": "astro"
   },
   "dependencies": {
+    "@mlc-ai/web-llm": "^0.2.89",
     "@tailwindcss/vite": "^4.0.0",
     "astro": "^7.4.13",
+    "chart.js": "^4.6.2",
+    "fuse.js": "^7.5.0",
     "leaflet": "^1.9.4",
     "tailwindcss": "^4.0.0"
   },
   "devDependencies": {
-    "@types/leaflet": "^1.9.23"
+    "@types/leaflet": "^1.9.23",
+    "cheerio": "^1.2.0"
   }
 }

@@ -1,0 +1,561 @@
+
+---
+import destinations from '../data/travel.json';
+import data from '../data/content.json';
+
+type TravelPost = {
+  id: string;
+  title: string;
+  date: string;
+  category?: string;
+  caption?: string;
+  cover?: string;
+  collection?: string;
+  hidden?: boolean;
+  locations?: string[];
+};
+
+const posts = (data.posts as TravelPost[])
+  .filter(post => !post.hidden)
+  .sort((a, b) => b.date.localeCompare(a.date));
+
+const countries = new Set(
+  destinations.map(d => d.countryCode)
+);
+
+const continents = new Set(
+  destinations.map(d => d.continent)
+);
+
+const places = destinations.map(destination => ({
+  ...destination,
+  posts: posts.filter(
+    post => post.locations?.includes(destination.id)
+  )
+}));
+---
+
+<section class="travel-section">
+
+  <!-- Travel statistics -->
+  <div class="travel-stats">
+    <div class="travel-stat">
+      <strong>{countries.size}</strong>
+      <span>Countries visited</span>
+    </div>
+
+    <div class="travel-stat">
+      <strong>{destinations.length}</strong>
+      <span>Cities explored</span>
+    </div>
+
+    <div class="travel-stat">
+      <strong>{continents.size}</strong>
+      <span>Continents</span>
+    </div>
+  </div>
+
+  <!-- Interactive map -->
+  <div class="map-frame">
+    <div
+      id="travel-map"
+      aria-label="Interactive travel map"
+    ></div>
+  </div>
+
+  <p class="map-hint">
+    Select a destination to explore its associated posts.
+  </p>
+
+  <!-- Destination buttons -->
+  <div class="destination-buttons">
+    {places.map(place => (
+      <button
+        type="button"
+        class="destination-button"
+        data-destination={place.id}
+        aria-pressed="false"
+      >
+        {place.city}
+        <span>{place.posts.length}</span>
+      </button>
+    ))}
+  </div>
+
+  <!-- Associated posts -->
+  <div id="destination-details" aria-live="polite">
+
+    <div id="travel-placeholder">
+      <h3>Explore the map</h3>
+      <p>Select a city to discover its stories.</p>
+    </div>
+
+    {places.map(place => (
+      <section
+        class="destination-panel"
+        data-panel={place.id}
+        hidden
+      >
+        <div class="destination-heading">
+          <div>
+            <h2>{place.city}</h2>
+            <p>{place.country} · {place.continent}</p>
+          </div>
+
+          <span>
+            {place.posts.length}
+            {place.posts.length === 1 ? ' post' : ' posts'}
+          </span>
+        </div>
+
+        {place.posts.length ? (
+          <div class="travel-post-grid">
+            {place.posts.map(post => (
+              <a
+                class="travel-post"
+                href={
+                  '/life/#' +
+                  (post.collection
+                    ? 'collection-' + post.collection + '/'
+                    : '') +
+                  'post-' + post.id
+                }
+              >
+                {post.cover ? (
+                  <img
+                    src={post.cover}
+                    alt=""
+                    loading="lazy"
+                  />
+                ) : (
+                  <div class="travel-no-cover">
+                    Explore story
+                  </div>
+                )}
+
+                <div class="travel-post-copy">
+                  <small>{post.date}</small>
+                  <h3>{post.title}</h3>
+                  <p>{post.caption}</p>
+                  <span class="travel-post-link">
+                    View post →
+                  </span>
+                </div>
+              </a>
+            ))}
+          </div>
+        ) : (
+          <p class="empty-posts">
+            No stories have been added for this
+            destination yet.
+          </p>
+        )}
+      </section>
+    ))}
+  </div>
+
+  <!-- Data passed to the browser -->
+  <div
+    id="travel-map-data"
+    data-places={JSON.stringify(
+      places.map(({ posts, ...place }) => ({
+        ...place,
+        postCount: posts.length
+      }))
+    )}
+    hidden
+  ></div>
+
+</section>
+
+<script>
+  import L from 'leaflet';
+  import 'leaflet/dist/leaflet.css';
+
+  const container = document.getElementById('travel-map');
+  const source = document.getElementById('travel-map-data');
+
+  if (container && source) {
+    type Place = {
+      id: string;
+      city: string;
+      country: string;
+      lat: number;
+      lng: number;
+      postCount: number;
+    };
+
+    const places: Place[] =
+      JSON.parse(source.dataset.places || '[]');
+
+    const map = L.map(container, {
+      minZoom: 2,
+      maxZoom: 18,
+      scrollWheelZoom: false,
+      worldCopyJump: true
+    }).setView([25, 0], 2);
+
+    L.tileLayer(
+      'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+      {
+        attribution:
+          '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+        maxZoom: 18
+      }
+    ).addTo(map);
+
+    const markers = new Map<string, L.CircleMarker>();
+
+    function selectDestination(id: string) {
+      const place = places.find(p => p.id === id);
+      if (!place) return;
+
+      const placeholder =
+        document.getElementById('travel-placeholder');
+
+      if (placeholder) placeholder.hidden = true;
+
+      document
+        .querySelectorAll<HTMLElement>('[data-panel]')
+        .forEach(panel => {
+          panel.hidden = panel.dataset.panel !== id;
+        });
+
+      document
+        .querySelectorAll<HTMLButtonElement>(
+          '[data-destination]'
+        )
+        .forEach(button => {
+          const selected =
+            button.dataset.destination === id;
+
+          button.classList.toggle('selected', selected);
+          button.setAttribute(
+            'aria-pressed',
+            String(selected)
+          );
+        });
+
+      markers.forEach((marker, markerId) => {
+        const selected = markerId === id;
+
+        marker.setStyle({
+          fillColor: selected ? '#e89442' : '#2e9f8b'
+        });
+
+        marker.setRadius(selected ? 11 : 8);
+      });
+
+      if (
+        window.matchMedia(
+          '(prefers-reduced-motion: reduce)'
+        ).matches
+      ) {
+        map.setView(
+          [place.lat, place.lng],
+          Math.max(map.getZoom(), 6)
+        );
+      } else {
+        map.flyTo(
+          [place.lat, place.lng],
+          Math.max(map.getZoom(), 6),
+          { duration: 0.8 }
+        );
+      }
+    }
+
+    places.forEach(place => {
+      const marker = L.circleMarker(
+        [place.lat, place.lng],
+        {
+          radius: 8,
+          color: '#ffffff',
+          weight: 2,
+          fillColor: '#2e9f8b',
+          fillOpacity: 0.95
+        }
+      ).addTo(map);
+
+      const tooltip = document.createElement('span');
+
+      tooltip.textContent =
+        `${place.city} · ${place.postCount} posts`;
+
+      marker.bindTooltip(tooltip);
+
+      marker.on('click', () => {
+        selectDestination(place.id);
+      });
+
+      markers.set(place.id, marker);
+    });
+
+    document
+      .querySelectorAll<HTMLButtonElement>(
+        '[data-destination]'
+      )
+      .forEach(button => {
+        button.addEventListener('click', () => {
+          if (button.dataset.destination) {
+            selectDestination(button.dataset.destination);
+          }
+        });
+      });
+
+    if (places.length > 1) {
+      map.fitBounds(
+        L.latLngBounds(
+          places.map(p => [p.lat, p.lng])
+        ),
+        {
+          padding: [45, 45],
+          maxZoom: 5
+        }
+      );
+    } else if (places.length === 1) {
+      map.setView(
+        [places[0].lat, places[0].lng],
+        5
+      );
+    }
+
+    const requestedLocation = new URLSearchParams(
+      window.location.search
+    ).get('location');
+
+    if (requestedLocation) {
+      selectDestination(requestedLocation);
+    }
+  }
+</script>
+
+<style>
+  .travel-section {
+    margin: 24px 0 40px;
+  }
+
+  .travel-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .travel-stat {
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    border: 1px solid
+      color-mix(in srgb, currentColor 16%, transparent);
+    border-radius: 12px;
+  }
+
+  .travel-stat strong {
+    font-size: 2rem;
+    color: #2e9f8b;
+    line-height: 1.2;
+  }
+
+  .travel-stat span {
+    font-size: 0.8rem;
+    opacity: 0.75;
+    margin-top: 6px;
+  }
+
+  .map-frame {
+    position: relative;
+    isolation: isolate;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid
+      color-mix(in srgb, currentColor 16%, transparent);
+  }
+
+  #travel-map {
+    width: 100%;
+    height: 480px;
+    background: #e5e9ec;
+  }
+
+  .map-hint {
+    opacity: 0.65;
+    font-size: 0.8rem;
+    text-align: center;
+    margin: 12px 0 20px;
+  }
+
+  .destination-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  .destination-button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px;
+    border-radius: 20px;
+    color: inherit;
+    background: transparent;
+    border: 1px solid
+      color-mix(in srgb, currentColor 20%, transparent);
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.85rem;
+  }
+
+  .destination-button.selected {
+    background: #237b6b;
+    color: white;
+    border-color: #237b6b;
+  }
+
+  .destination-button span {
+    font-size: 0.75rem;
+    opacity: 0.7;
+  }
+
+  #travel-placeholder {
+    text-align: center;
+    padding: 25px;
+    opacity: 0.7;
+  }
+
+  .destination-panel[hidden],
+  #travel-placeholder[hidden] {
+    display: none;
+  }
+
+  .destination-panel {
+    padding-top: 16px;
+  }
+
+  .destination-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .destination-heading h2 {
+    margin: 0;
+  }
+
+  .destination-heading p {
+    margin: 4px 0 0;
+    opacity: 0.7;
+  }
+
+  .destination-heading > span {
+    font-size: 0.85rem;
+    opacity: 0.7;
+  }
+
+  .travel-post-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .travel-post {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid
+      color-mix(in srgb, currentColor 16%, transparent);
+    border-radius: 12px;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.2s ease;
+  }
+
+  .travel-post:hover {
+    transform: translateY(-3px);
+  }
+
+  .travel-post img,
+  .travel-no-cover {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .travel-no-cover {
+    display: grid;
+    place-items: center;
+    background: color-mix(
+      in srgb, currentColor 6%, transparent
+    );
+  }
+
+  .travel-post-copy {
+    padding: 16px;
+  }
+
+  .travel-post-copy small {
+    opacity: 0.65;
+  }
+
+  .travel-post-copy h3 {
+    margin: 7px 0;
+    font-size: 1rem;
+  }
+
+  .travel-post-copy p {
+    font-size: 0.85rem;
+    opacity: 0.75;
+  }
+
+  .travel-post-link {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-top: 14px;
+  }
+
+  .empty-posts {
+    padding: 20px;
+    opacity: 0.7;
+  }
+
+  @media (max-width: 700px) {
+    #travel-map {
+      height: 360px;
+    }
+
+    .travel-post-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .travel-stat {
+      padding: 14px;
+    }
+
+    .travel-stat strong {
+      font-size: 1.5rem;
+    }
+
+    .travel-stat span {
+      font-size: 0.7rem;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .travel-post-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .travel-post {
+      transition: none;
+    }
+
+    .travel-post:hover {
+      transform: none;
+    }
+  }
+</style>

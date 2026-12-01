@@ -1,0 +1,20 @@
+[
+  {
+    "id": "lisbon",
+    "city": "Lisbon",
+    "country": "Portugal",
+    "countryCode": "PT",
+    "continent": "Europe",
+    "lat": 38.7223,
+    "lng": -9.1393
+  },
+  {
+    "id": "malmo",
+    "city": "Malmö",
+    "country": "Sweden",
+    "countryCode": "SE",
+    "continent": "Europe",
+    "lat": 55.6050,
+    "lng": 13.0038
+  }
+]

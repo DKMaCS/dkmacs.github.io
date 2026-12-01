@@ -1,0 +1,889 @@
+
+---
+import hyrox from '../data/hyrox.json';
+
+type WeeklyTraining = {
+  week: string;
+  runningKm: number;
+  trainingHours: number;
+};
+
+type Simulation = {
+  date: string;
+  name: string;
+  seconds: number;
+};
+
+const weekly = hyrox.training.weekly as WeeklyTraining[];
+const simulations = hyrox.simulations as Simulation[];
+
+const completed = hyrox.milestones.filter(
+  milestone => milestone.completed
+).length;
+
+const progress = hyrox.milestones.length
+  ? Math.round(
+      completed / hyrox.milestones.length * 100
+    )
+  : 0;
+
+const latest = weekly[weekly.length - 1];
+
+const totalDistance = weekly.reduce(
+  (sum, week) => sum + week.runningKm, 0
+);
+
+const totalHours = weekly.reduce(
+  (sum, week) => sum + week.trainingHours, 0
+);
+
+function formatTime(seconds: number | null) {
+  if (seconds === null) return '—';
+
+  const hours = Math.floor(seconds / 3600);
+  const minutes = Math.floor((seconds % 3600) / 60);
+  const secs = seconds % 60;
+
+  const time =
+    `${minutes}:${String(secs).padStart(2, '0')}`;
+
+  return hours
+    ? `${hours}:${time.padStart(5, '0')}`
+    : time;
+}
+---
+
+<div class="hyrox-dashboard">
+
+  <!-- Race banner -->
+  <section class="race-banner">
+    <div class="race-label">
+      ROAD TO HYROX
+    </div>
+
+    <h1>{hyrox.race.name}</h1>
+
+    <p>
+      {hyrox.race.division} · {hyrox.race.status}
+    </p>
+
+    <div class="race-countdown">
+      <strong
+        id="race-countdown"
+        data-date={hyrox.race.date}
+      >—</strong>
+      <span id="race-countdown-label">
+        DAYS TO RACE DAY
+      </span>
+    </div>
+
+    <div class="race-goals">
+      <div>
+        <small>PRIMARY GOAL</small>
+        <strong>
+          SUB-{hyrox.race.targetMinutes}
+        </strong>
+      </div>
+      <div>
+        <small>STRETCH GOAL</small>
+        <strong>
+          SUB-{hyrox.race.stretchTargetMinutes}
+        </strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- Performance metrics -->
+  <section class="hyrox-section">
+    <h2>Training Overview</h2>
+
+    <div class="metrics-grid">
+
+      <div class="metric-card">
+        <span>Current phase</span>
+        <strong class="phase-value">
+          {hyrox.training.phase}
+        </strong>
+      </div>
+
+      <div class="metric-card">
+        <span>Latest weekly distance</span>
+        <strong>
+          {latest ? latest.runningKm.toFixed(1) : '—'}
+          <small>km</small>
+        </strong>
+      </div>
+
+      <div class="metric-card">
+        <span>Latest weekly training</span>
+        <strong>
+          {latest ? latest.trainingHours.toFixed(1) : '—'}
+          <small>hrs</small>
+        </strong>
+      </div>
+
+      <div class="metric-card">
+        <span>Total running distance</span>
+        <strong>
+          {totalDistance.toFixed(1)}
+          <small>km</small>
+        </strong>
+      </div>
+
+      <div class="metric-card">
+        <span>Total training time</span>
+        <strong>
+          {totalHours.toFixed(1)}
+          <small>hrs</small>
+        </strong>
+      </div>
+
+      <div class="metric-card">
+        <span>Milestones achieved</span>
+        <strong>
+          {completed}/{hyrox.milestones.length}
+        </strong>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Training charts -->
+  <section class="hyrox-section">
+    <h2>Performance Progression</h2>
+
+    <div class="chart-grid">
+
+      <div class="chart-card">
+        <h3>Weekly Running Distance</h3>
+
+        {weekly.length > 0 ? (
+          <div class="chart-container">
+            <canvas
+              id="running-chart"
+              aria-label="Weekly running distance chart"
+              role="img"
+            ></canvas>
+          </div>
+        ) : (
+          <div class="chart-empty">
+            <span>📈</span>
+            <p>Awaiting training data</p>
+            <small>
+              Running progression will appear here.
+            </small>
+          </div>
+        )}
+      </div>
+
+      <div class="chart-card">
+        <h3>Weekly Training Volume</h3>
+
+        {weekly.length > 0 ? (
+          <div class="chart-container">
+            <canvas
+              id="volume-chart"
+              aria-label="Weekly training volume chart"
+              role="img"
+            ></canvas>
+          </div>
+        ) : (
+          <div class="chart-empty">
+            <span>⏱</span>
+            <p>Awaiting training data</p>
+            <small>
+              Training hours will appear here.
+            </small>
+          </div>
+        )}
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Station records -->
+  <section class="hyrox-section">
+    <h2>Station Personal Records</h2>
+
+    <p class="section-description">
+      Best recorded standalone station times.
+    </p>
+
+    <div class="station-list">
+      {hyrox.stations.map((station, index) => (
+        <div class="station-row">
+
+          <span class="station-number">
+            {String(index + 1).padStart(2, '0')}
+          </span>
+
+          <div class="station-name">
+            <strong>{station.name}</strong>
+            <small>{station.distance}</small>
+          </div>
+
+          <span class="station-time">
+            {formatTime(station.bestSeconds)}
+          </span>
+
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Milestones -->
+  <section class="hyrox-section">
+    <div class="milestone-heading">
+      <h2>Training Milestones</h2>
+      <span>{completed} completed</span>
+    </div>
+
+    <div
+      class="progress-track"
+      role="progressbar"
+      aria-label="Training milestones completed"
+      aria-valuenow={progress}
+      aria-valuemin="0"
+      aria-valuemax="100"
+    >
+      <div
+        class="progress-fill"
+        style={`width: ${progress}%`}
+      ></div>
+    </div>
+
+    <div class="milestone-list">
+      {hyrox.milestones.map(milestone => (
+        <div
+          class:list={[
+            'milestone',
+            { completed: milestone.completed }
+          ]}
+        >
+          <span class="milestone-icon">
+            {milestone.completed ? '✓' : '○'}
+          </span>
+
+          <span>{milestone.title}</span>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Race simulations -->
+  <section class="hyrox-section">
+    <h2>Race Simulations</h2>
+
+    {simulations.length > 0 ? (
+      <div class="station-list">
+        {simulations.map(simulation => (
+          <div class="station-row">
+            <div class="station-name">
+              <strong>{simulation.name}</strong>
+              <small>{simulation.date}</small>
+            </div>
+
+            <span class="station-time">
+              {formatTime(simulation.seconds)}
+            </span>
+          </div>
+        ))}
+      </div>
+    ) : (
+      <div class="empty-state">
+        No race simulations recorded yet.
+      </div>
+    )}
+  </section>
+
+
+    <!-- Strava integration -->
+    <section class="hyrox-section">
+
+      <div class="strava-heading">
+        <h2>Live Training Activity</h2>
+        <strong>STRAVA</strong>
+      </div>
+
+      <p class="section-description">
+        Automatically updated from my Strava activities.
+      </p>
+
+      <div class="strava-grid">
+
+        <div class="strava-card">
+          <h3>Weekly Activity Summary</h3>
+
+          <iframe
+            title="Strava weekly activity summary"
+            height="160"
+            width="300"
+            frameborder="0"
+            scrolling="no"
+            loading="lazy"
+            src={hyrox.strava.activitySummaryUrl}
+          ></iframe>
+        </div>
+
+        <div class="strava-card">
+          <h3>Recent Workouts</h3>
+
+          <iframe
+            title="Strava recent workouts"
+            height="454"
+            width="300"
+            frameborder="0"
+            scrolling="no"
+            loading="lazy"
+            src={hyrox.strava.activityFeedUrl}
+          ></iframe>
+        </div>
+
+      </div>
+
+      <a
+        class="strava-link"
+        href={hyrox.strava.profileUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        View my full Strava profile ↗
+      </a>
+
+    </section>
+
+
+  <!-- Chart data -->
+  <div
+    id="hyrox-chart-data"
+    data-weekly={JSON.stringify(weekly)}
+    hidden
+  ></div>
+
+</div>
+
+<script>
+  import Chart from 'chart.js/auto';
+
+  // Live race countdown
+  const countdown =
+    document.getElementById('race-countdown');
+
+  function updateCountdown() {
+    if (!countdown) return;
+
+    const date = countdown.dataset.date;
+    if (!date) return;
+
+    const target = new Date(`${date}T00:00:00`);
+    const now = new Date();
+
+    const today = new Date(
+      now.getFullYear(),
+      now.getMonth(),
+      now.getDate()
+    );
+
+    const days = Math.round(
+      (Date.UTC(
+        target.getFullYear(),
+        target.getMonth(),
+        target.getDate()
+      ) -
+      Date.UTC(
+        today.getFullYear(),
+        today.getMonth(),
+        today.getDate()
+      )) / 86400000
+    );
+
+    countdown.textContent =
+      String(Math.max(0, days));
+
+    const label = document.getElementById(
+      'race-countdown-label'
+    );
+
+    if (label) {
+      label.textContent = days > 0
+        ? 'DAYS TO RACE DAY'
+        : days === 0
+          ? 'RACE DAY'
+          : 'RACE DATE PASSED';
+    }
+  }
+
+  updateCountdown();
+  window.setInterval(updateCountdown, 60000);
+
+  // Weekly training charts
+  const source =
+    document.getElementById('hyrox-chart-data');
+
+  type Week = {
+    week: string;
+    runningKm: number;
+    trainingHours: number;
+  };
+
+  const weekly: Week[] = JSON.parse(
+    source?.dataset.weekly || '[]'
+  );
+
+  const labels = weekly.map(item => item.week);
+
+  const charts: Chart[] = [];
+
+  function createChart(
+    id: string,
+    values: number[],
+    label: string,
+    color: string,
+    type: 'line' | 'bar'
+  ) {
+    const canvas =
+      document.getElementById(id) as HTMLCanvasElement;
+
+    if (!canvas) return;
+
+    const textColor = getComputedStyle(
+      canvas
+    ).color;
+
+    const chart = new Chart(canvas, {
+      type,
+      data: {
+        labels,
+        datasets: [{
+          label,
+          data: values,
+          borderColor: color,
+          backgroundColor: `${color}33`,
+          borderWidth: 2,
+          borderRadius: 5,
+          pointRadius: 3,
+          tension: 0.3,
+          fill: type === 'line'
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            display: false
+          }
+        },
+        scales: {
+          x: {
+            ticks: { color: textColor },
+            grid: { display: false }
+          },
+          y: {
+            beginAtZero: true,
+            ticks: { color: textColor },
+            grid: { color: '#88888822' }
+          }
+        }
+      }
+    });
+
+    charts.push(chart);
+  }
+
+  createChart(
+    'running-chart',
+    weekly.map(item => item.runningKm),
+    'Distance (km)',
+    '#FC4C02',
+    'line'
+  );
+
+  createChart(
+    'volume-chart',
+    weekly.map(item => item.trainingHours),
+    'Training hours',
+    '#2e9f8b',
+    'bar'
+  );
+
+  // Refresh chart labels after theme changes
+  const observer = new MutationObserver(() => {
+    charts.forEach(chart => {
+      const color = getComputedStyle(
+        chart.canvas
+      ).color;
+
+      if (chart.options.scales?.x?.ticks) {
+        chart.options.scales.x.ticks.color = color;
+      }
+
+      if (chart.options.scales?.y?.ticks) {
+        chart.options.scales.y.ticks.color = color;
+      }
+
+      chart.update('none');
+    });
+  });
+
+  observer.observe(document.documentElement, {
+    attributes: true
+  });
+
+  observer.observe(document.body, {
+    attributes: true
+  });
+</script>
+
+<style>
+  .hyrox-dashboard {
+    --hyrox-accent: #FC4C02;
+    --hyrox-border: color-mix(
+      in srgb, currentColor 16%, transparent
+    );
+    margin: 20px 0 40px;
+  }
+
+  .race-banner {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+      135deg, #121212, #2c201b
+    );
+    color: white;
+    padding: 38px 28px;
+    border-radius: 14px;
+    border-top: 4px solid var(--hyrox-accent);
+  }
+
+  .race-label {
+    color: #ff8757;
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 0.22em;
+  }
+
+  .race-banner h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    margin: 12px 0 4px;
+    color: white;
+  }
+
+  .race-banner p {
+    color: #d0d0d0;
+    margin: 0;
+  }
+
+  .race-countdown {
+    display: flex;
+    flex-direction: column;
+    margin: 30px 0;
+  }
+
+  .race-countdown strong {
+    font-size: clamp(3rem, 8vw, 5rem);
+    line-height: 1;
+    color: #ff8757;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .race-countdown span {
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    margin-top: 8px;
+    color: #ccc;
+  }
+
+  .race-goals {
+    display: flex;
+    gap: 35px;
+    border-top: 1px solid #ffffff22;
+    padding-top: 20px;
+  }
+
+  .race-goals div {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .race-goals small {
+    color: #aaa;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+  }
+
+  .race-goals strong {
+    margin-top: 5px;
+    font-size: 1.4rem;
+  }
+
+  .hyrox-section {
+    margin-top: 36px;
+  }
+
+  .hyrox-section h2 {
+    margin: 0 0 16px;
+  }
+
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(
+      3, minmax(0, 1fr)
+    );
+    gap: 12px;
+  }
+
+  .metric-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border: 1px solid var(--hyrox-border);
+    border-radius: 12px;
+    padding: 20px;
+  }
+
+  .metric-card > span {
+    font-size: 0.78rem;
+    opacity: 0.7;
+  }
+
+  .metric-card strong {
+    font-size: 1.8rem;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .metric-card strong small {
+    font-size: 0.8rem;
+    font-weight: 400;
+    opacity: 0.7;
+  }
+
+  .metric-card .phase-value {
+    font-size: 1.2rem;
+  }
+
+  .chart-grid {
+    display: grid;
+    grid-template-columns: repeat(
+      2, minmax(0, 1fr)
+    );
+    gap: 14px;
+  }
+
+  .chart-card {
+    padding: 18px;
+    border: 1px solid var(--hyrox-border);
+    border-radius: 12px;
+    min-width: 0;
+  }
+
+  .chart-card h3 {
+    font-size: 0.9rem;
+    margin: 0 0 15px;
+  }
+
+  .chart-container {
+    position: relative;
+    height: 230px;
+  }
+
+  .chart-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 200px;
+    opacity: 0.65;
+  }
+
+  .chart-empty > span {
+    font-size: 2rem;
+  }
+
+  .chart-empty p {
+    margin: 12px 0 5px;
+  }
+
+  .section-description {
+    font-size: 0.85rem;
+    opacity: 0.65;
+    margin-top: -6px;
+  }
+
+  .station-list {
+    border: 1px solid var(--hyrox-border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .station-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 16px;
+    border-bottom: 1px solid var(--hyrox-border);
+  }
+
+  .station-row:last-child {
+    border-bottom: none;
+  }
+
+  .station-number {
+    font-size: 0.8rem;
+    opacity: 0.5;
+    min-width: 25px;
+  }
+
+  .station-name {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 4px;
+  }
+
+  .station-name small {
+    font-size: 0.75rem;
+    opacity: 0.65;
+  }
+
+  .station-time {
+    font-size: 1.15rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .milestone-heading,
+  .strava-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+  }
+
+  .milestone-heading > span {
+    font-size: 0.8rem;
+    opacity: 0.65;
+  }
+
+  .progress-track {
+    height: 8px;
+    background: var(--hyrox-border);
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 4px 0 20px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: #2e9f8b;
+    border-radius: 8px;
+  }
+
+  .milestone-list {
+    display: grid;
+    gap: 10px;
+  }
+
+  .milestone {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border: 1px solid var(--hyrox-border);
+    border-radius: 8px;
+  }
+
+  .milestone-icon {
+    font-size: 1.2rem;
+    opacity: 0.5;
+  }
+
+  .milestone.completed .milestone-icon {
+    color: #2e9f8b;
+    opacity: 1;
+  }
+
+  .empty-state {
+    border: 1px dashed var(--hyrox-border);
+    border-radius: 12px;
+    text-align: center;
+    padding: 30px;
+    font-size: 0.85rem;
+    opacity: 0.7;
+  }
+
+  .strava-heading > strong {
+    color: var(--hyrox-accent);
+    letter-spacing: 0.07em;
+  }
+
+  .strava-link {
+    display: inline-block;
+    margin-top: 12px;
+    color: var(--hyrox-accent);
+    font-weight: 600;
+    font-size: 0.85rem;
+  }
+
+  @media (max-width: 650px) {
+    .metrics-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .chart-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .metric-card {
+      padding: 15px;
+    }
+
+    .metric-card strong {
+      font-size: 1.5rem;
+    }
+
+    .race-banner {
+      padding: 26px 20px;
+    }
+  }
+
+  .strava-grid {
+      display: grid;
+      grid-template-columns: repeat(
+        2, minmax(0, 1fr)
+      );
+      gap: 16px;
+      align-items: start;
+    }
+
+    .strava-card {
+      padding: 18px;
+      border: 1px solid var(--hyrox-border);
+      border-radius: 12px;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .strava-card h3 {
+      font-size: 0.95rem;
+      margin: 0 0 16px;
+    }
+
+    .strava-card iframe {
+      display: block;
+      max-width: 100%;
+      margin: 0 auto;
+      border: none;
+      border-radius: 8px;
+      background: white;
+    }
+
+    @media (max-width: 750px) {
+      .strava-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+</style>
