@@ -205,5 +205,15 @@
     "continent": "Europe",
     "lat": 55.6761,
     "lng": 12.5683
+  },
+
+  {
+    "id": "rio-de-janeiro",
+    "city": "Rio de Janeiro",
+    "country": "Brazil",
+    "countryCode": "BR",
+    "continent": "South America",
+    "lat": -22.9068,
+    "lng": -43.1729
   }
 ]
