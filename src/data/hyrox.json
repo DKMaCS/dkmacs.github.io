@@ -22,42 +22,50 @@
     {
       "name": "SkiErg",
       "distance": "1000 m",
-      "bestSeconds": null
+      "workload": "1000 m",
+      "efforts": []
     },
     {
       "name": "Sled Push",
       "distance": "50 m",
-      "bestSeconds": null
+      "workload": "50 m · 165 kg (proposed)",
+      "efforts": []
     },
     {
       "name": "Sled Pull",
       "distance": "50 m",
-      "bestSeconds": null
+      "workload": "50 m · 115 kg (proposed)",
+      "efforts": []
     },
     {
       "name": "Burpee Broad Jumps",
       "distance": "80 m",
-      "bestSeconds": null
+      "workload": "80 m",
+      "efforts": []
     },
     {
       "name": "Row",
       "distance": "1000 m",
-      "bestSeconds": null
+      "workload": "1000 m",
+      "efforts": []
     },
     {
       "name": "Farmers Carry",
       "distance": "200 m",
-      "bestSeconds": null
+      "workload": "200 m · 2 × 28 kg (proposed)",
+      "efforts": []
     },
     {
       "name": "Sandbag Lunges",
       "distance": "100 m",
-      "bestSeconds": null
+      "workload": "100 m · 25 kg (proposed)",
+      "efforts": []
     },
     {
       "name": "Wall Balls",
       "distance": "100 reps",
-      "bestSeconds": null
+      "workload": "100 reps · 7 kg (proposed)",
+      "efforts": []
     }
   ],
   "milestones": [
@@ -90,5 +98,17 @@
       "completed": false
     }
   ],
-  "simulations": []
+  "simulations": [],
+  "simulationProtocols": [
+    {
+      "id": "half-open",
+      "name": "Half simulation · Open",
+      "fullRace": false
+    },
+    {
+      "id": "full-open",
+      "name": "Full simulation · Open",
+      "fullRace": true
+    }
+  ]
 }

@@ -1,0 +1,114 @@
+{
+  "race": {
+    "name": "HYROX Portland",
+    "date": "2027-05-23",
+    "division": "Men's Open",
+    "targetMinutes": 90,
+    "stretchTargetMinutes": 75,
+    "status": "Training"
+  },
+  "training": {
+    "startDate": "2026-11-28",
+    "phase": "Aerobic Base",
+    "weekly": []
+  },
+  "strava": {
+    "athleteId": "1217617932",
+    "profileUrl": "https://www.strava.com/athletes/1217617932",
+    "activityFeedUrl": "https://www.strava.com/athletes/1217617932/latest-rides/7ec96433c258adfeec36a7f1d2c660e84204654b",
+    "activitySummaryUrl": "https://www.strava.com/athletes/1217617932/activity-summary/7ec96433c258adfeec36a7f1d2c660e84204654b"
+  },
+  "stations": [
+    {
+      "name": "SkiErg",
+      "distance": "1000 m",
+      "workload": "1000 m",
+      "efforts": []
+    },
+    {
+      "name": "Sled Push",
+      "distance": "50 m",
+      "workload": "50 m · 165 kg (proposed)",
+      "efforts": []
+    },
+    {
+      "name": "Sled Pull",
+      "distance": "50 m",
+      "workload": "50 m · 115 kg (proposed)",
+      "efforts": []
+    },
+    {
+      "name": "Burpee Broad Jumps",
+      "distance": "80 m",
+      "workload": "80 m",
+      "efforts": []
+    },
+    {
+      "name": "Row",
+      "distance": "1000 m",
+      "workload": "1000 m",
+      "efforts": []
+    },
+    {
+      "name": "Farmers Carry",
+      "distance": "200 m",
+      "workload": "200 m · 2 × 28 kg (proposed)",
+      "efforts": []
+    },
+    {
+      "name": "Sandbag Lunges",
+      "distance": "100 m",
+      "workload": "100 m · 25 kg (proposed)",
+      "efforts": []
+    },
+    {
+      "name": "Wall Balls",
+      "distance": "100 reps",
+      "workload": "100 reps · 7 kg (proposed)",
+      "efforts": []
+    }
+  ],
+  "milestones": [
+    {
+      "title": "Run 1 km continuously",
+      "completed": false
+    },
+    {
+      "title": "Run 3 km continuously",
+      "completed": false
+    },
+    {
+      "title": "Run 5 km continuously",
+      "completed": false
+    },
+    {
+      "title": "Complete half HYROX simulation",
+      "completed": false
+    },
+    {
+      "title": "Complete full HYROX simulation",
+      "completed": false
+    },
+    {
+      "title": "Finish first HYROX race",
+      "completed": false
+    },
+    {
+      "title": "Achieve sub-90 finish",
+      "completed": false
+    }
+  ],
+  "simulations": [],
+  "simulationProtocols": [
+    {
+      "id": "half-open",
+      "name": "Half simulation · Open",
+      "fullRace": false
+    },
+    {
+      "id": "full-open",
+      "name": "Full simulation · Open",
+      "fullRace": true
+    }
+  ]
+}
