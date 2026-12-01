@@ -16,5 +16,194 @@
     "continent": "Europe",
     "lat": 55.6050,
     "lng": 13.0038
+  },
+  {
+    "id": "austin",
+    "city": "Austin, TX",
+    "country": "United States",
+    "countryCode": "US",
+    "continent": "North America",
+    "lat": 30.2672,
+    "lng": -97.7431
+  },
+  {
+    "id": "dallas",
+    "city": "Dallas, TX",
+    "country": "United States",
+    "countryCode": "US",
+    "continent": "North America",
+    "lat": 32.7767,
+    "lng": -96.7970
+  },
+  {
+    "id": "san-antonio",
+    "city": "San Antonio, TX",
+    "country": "United States",
+    "countryCode": "US",
+    "continent": "North America",
+    "lat": 29.4241,
+    "lng": -98.4936
+  },
+  {
+    "id": "cancun",
+    "city": "Cancún",
+    "country": "Mexico",
+    "countryCode": "MX",
+    "continent": "North America",
+    "lat": 21.1619,
+    "lng": -86.8515
+  },
+  {
+    "id": "los-angeles",
+    "city": "Los Angeles, CA",
+    "country": "United States",
+    "countryCode": "US",
+    "continent": "North America",
+    "lat": 34.0522,
+    "lng": -118.2437
+  },
+  {
+    "id": "san-francisco",
+    "city": "San Francisco, CA",
+    "country": "United States",
+    "countryCode": "US",
+    "continent": "North America",
+    "lat": 37.7749,
+    "lng": -122.4194
+  },
+  {
+    "id": "chicago",
+    "city": "Chicago, IL",
+    "country": "United States",
+    "countryCode": "US",
+    "continent": "North America",
+    "lat": 41.8781,
+    "lng": -87.6298
+  },
+  {
+    "id": "new-york",
+    "city": "New York, NY",
+    "country": "United States",
+    "countryCode": "US",
+    "continent": "North America",
+    "lat": 40.7128,
+    "lng": -74.0060
+  },
+  {
+    "id": "seoul",
+    "city": "Seoul",
+    "country": "South Korea",
+    "countryCode": "KR",
+    "continent": "Asia",
+    "lat": 37.5665,
+    "lng": 126.9780
+  },
+  {
+    "id": "hong-kong",
+    "city": "Hong Kong",
+    "country": "Hong Kong",
+    "countryCode": "HK",
+    "continent": "Asia",
+    "lat": 22.3193,
+    "lng": 114.1694
+  },
+  {
+    "id": "tokyo",
+    "city": "Tokyo",
+    "country": "Japan",
+    "countryCode": "JP",
+    "continent": "Asia",
+    "lat": 35.6762,
+    "lng": 139.6503
+  },
+  {
+    "id": "banff",
+    "city": "Banff",
+    "country": "Canada",
+    "countryCode": "CA",
+    "continent": "North America",
+    "lat": 51.1784,
+    "lng": -115.5708
+  },
+  {
+    "id": "fort-collins",
+    "city": "Fort Collins, CO",
+    "country": "United States",
+    "countryCode": "US",
+    "continent": "North America",
+    "lat": 40.5853,
+    "lng": -105.0844
+  },
+  {
+    "id": "denver",
+    "city": "Denver, CO",
+    "country": "United States",
+    "countryCode": "US",
+    "continent": "North America",
+    "lat": 39.7392,
+    "lng": -104.9903
+  },
+  {
+    "id": "singapore",
+    "city": "Singapore",
+    "country": "Singapore",
+    "countryCode": "SG",
+    "continent": "Asia",
+    "lat": 1.3521,
+    "lng": 103.8198
+  },
+  {
+    "id": "seattle",
+    "city": "Seattle, WA",
+    "country": "United States",
+    "countryCode": "US",
+    "continent": "North America",
+    "lat": 47.6062,
+    "lng": -122.3321
+  },
+  {
+    "id": "washington-dc",
+    "city": "Washington, DC",
+    "country": "United States",
+    "countryCode": "US",
+    "continent": "North America",
+    "lat": 38.9072,
+    "lng": -77.0369
+  },
+  {
+    "id": "houston",
+    "city": "Houston, TX",
+    "country": "United States",
+    "countryCode": "US",
+    "continent": "North America",
+    "lat": 29.7604,
+    "lng": -95.3698
+  },
+  {
+    "id": "xian",
+    "city": "Xi'an",
+    "country": "China",
+    "countryCode": "CN",
+    "continent": "Asia",
+    "lat": 34.3416,
+    "lng": 108.9398
+  },
+  {
+    "id": "shanghai",
+    "city": "Shanghai",
+    "country": "China",
+    "countryCode": "CN",
+    "continent": "Asia",
+    "lat": 31.2304,
+    "lng": 121.4737
+  },
+  {
+    "id": "copenhagen",
+    "city": "Copenhagen",
+    "country": "Denmark",
+    "countryCode": "DK",
+    "continent": "Europe",
+    "lat": 55.6761,
+    "lng": 12.5683
   }
 ]
