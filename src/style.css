@@ -82,3 +82,30 @@ body > header {
     -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--line);
 }
+
+/* CSU Oval background — light mode only */
+:root:not([data-theme="dark"]) body {
+    background-image:
+        linear-gradient(
+            rgba(255, 255, 255, 0.25),
+            rgba(255, 255, 255, 0.25)
+        ),
+        url('/assets/csu-oval.jpg');
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 100vh;
+}
+
+/* Translucent content panel — light mode only */
+:root:not([data-theme="dark"]) main.shell.page {
+    background: rgba(255, 255, 255, 0.80);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: 16px;
+    margin-top: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+}
