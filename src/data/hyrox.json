@@ -10,7 +10,17 @@
   "training": {
     "startDate": "2026-11-28",
     "phase": "Aerobic Base",
-    "weekly": []
+    "weekly": [
+      {
+        "week": 1,
+        "joggingKm": 1.5008,
+        "joggingSeconds": 605,
+        "longestJogKm": 0.1743,
+        "longestJogSeconds": 70,
+        "longestJogDate": "2026-12-01",
+        "workoutCount": 1
+      }
+    ]
   },
   "strava": {
     "athleteId": "1217617932",
