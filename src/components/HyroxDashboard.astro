@@ -1,6 +1,8 @@
 
 ---
-import hyrox from '../data/hyrox.json';
+import rawHyrox from '../data/hyrox.json';
+import { deriveMilestones } from '../scripts/hyrox-milestones.js';
+const hyrox = { ...rawHyrox, milestones: deriveMilestones(rawHyrox) };
 
 const completed = hyrox.milestones.filter(
   milestone => milestone.completed
@@ -59,7 +61,7 @@ const progress = hyrox.milestones.length
     <p class="section-description">{hyrox.training.phase} · Longest uninterrupted jog and its pace, with weekly jogging distance represented by marker area.</p>
     <div class="chart-card">
       <div data-plot="aerobic" class="performance-plot" aria-label="Aerobic base progression"></div>
-      <p class="plot-help">Drag to rotate · Zoom · Hover or tap a point for details. Walking is excluded.</p>
+      <p class="plot-help">Drag to rotate · Use +/− to zoom · Hover or tap a point for details. Walking is excluded.</p>
     </div>
   </section>
 
@@ -70,7 +72,7 @@ const progress = hyrox.milestones.length
       <div class="plot-toolbar"><label>Station <select data-selector="station">{hyrox.stations.map((station, index) => <option value={index}>{station.name}</option>)}</select></label></div>
       <p data-workload="station" class="plot-help"></p>
       <div data-plot="station" class="performance-plot" aria-label="Station performance progression"></div>
-      <p class="plot-help">Hover or tap for completion time and average heart rate.</p>
+      <p class="plot-help">Drag to rotate · Use +/− to zoom · Hover or tap for completion time and average heart rate.</p>
     </div>
   </section>
 
@@ -108,6 +110,9 @@ const progress = hyrox.milestones.length
           </span>
 
           <span>{milestone.title}</span>
+          {milestone.completed && (milestone.achievedDate || milestone.achievedWeek) && (
+            <small class="milestone-date">{milestone.achievedDate || `Week ${milestone.achievedWeek}`}</small>
+          )}
         </div>
       ))}
     </div>
@@ -339,6 +344,8 @@ const progress = hyrox.milestones.length
     border: 1px solid var(--hyrox-border);
     border-radius: 8px;
   }
+
+  .milestone-date { margin-left: auto; opacity: .65; font-size: .75rem; white-space: nowrap; }
 
   .milestone-icon {
     font-size: 1.2rem;

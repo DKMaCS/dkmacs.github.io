@@ -307,7 +307,7 @@
       "title": "Road to HYROX",
       "category": "Fitness",
       "description": "From strength training to hybrid racing.",
-      "cover": "/assets/race.svg",
+      "cover": "/assets/race.jpg",
       "status": "Ongoing",
       "featured": true
     },
@@ -316,7 +316,7 @@
       "title": "Research journey",
       "category": "Research",
       "description": "Questions, ideas and milestones in human-AI interaction.",
-      "cover": "/assets/research.svg",
+      "cover": "/assets/research.jpg",
       "status": "Ongoing",
       "featured": true
     },
@@ -326,7 +326,7 @@
       "title": "Personal life",
       "category": "Personal",
       "description": "Moments and experiences outside of work.",
-      "cover": "/assets/personal.svg",
+      "cover": "/assets/personal.jpg",
       "status": "Ongoing",
       "featured": true
     }

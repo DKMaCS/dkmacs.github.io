@@ -125,3 +125,10 @@ body > header {
 :root[data-theme="light"] footer a:hover {
   color: #2563eb;
 }
+/* Explicit SVG theme icon: independent of browser glyph and button defaults. */
+#theme { appearance:none; -webkit-appearance:none; display:inline-flex; align-items:center; justify-content:center; flex:0 0 44px; width:44px; height:44px; min-width:44px; min-height:44px; padding:0; border:1px solid var(--muted); border-radius:50%; background:var(--panel); color:var(--ink); line-height:1; }
+#theme:hover { border-color:var(--accent); color:var(--accent); }
+#theme svg { display:block; width:24px; height:24px; flex:none; }
+#theme .theme-sun { display:none; }
+:root[data-theme="dark"] #theme .theme-sun { display:block; }
+:root[data-theme="dark"] #theme .theme-moon { display:none; }
