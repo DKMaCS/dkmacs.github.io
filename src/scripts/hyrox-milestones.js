@@ -7,7 +7,13 @@ export function deriveMilestones(data) {
   const weeks = (data.training?.weekly || []).filter(r => Number.isInteger(r.week) && r.week > 0 && positive(r.longestJogKm) && positive(r.joggingKm) && r.longestJogKm <= r.joggingKm && positive(r.longestJogSeconds) && positive(r.joggingSeconds) && r.longestJogSeconds <= r.joggingSeconds).sort((a,b)=>a.week-b.week);
   const protocols = new Map((data.simulationProtocols || []).map(p=>[p.id,p]));
   const stations = data.stations || [];
-  const sims = (data.simulations || []).filter(validFinish).sort((a,b)=>a.date.localeCompare(b.date));
+  const sims = (data.simulations || [])
+    .filter(s =>
+      validFinish(s) &&
+      dateOK(start) &&
+      s.date >= start
+    )
+    .sort((a, b) => a.date.localeCompare(b.date));
   const races = (data.raceResults || []).filter(r=>validFinish(r) && r.completed === true && r.eventType === 'hyrox-race').sort((a,b)=>a.date.localeCompare(b.date));
   function simLevel(s) {
     const p = protocols.get(s.protocolId);
