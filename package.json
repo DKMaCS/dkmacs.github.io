@@ -7,9 +7,7 @@
     "dev": "astro dev",
     "build": "astro build && node scripts/build-knowledge.mjs",
     "preview": "astro preview",
-    "astro": "astro",
-    "predev": "node scripts/prepare-plotly.mjs",
-    "prebuild": "node scripts/prepare-plotly.mjs"
+    "astro": "astro"
   },
   "dependencies": {
     "@mlc-ai/web-llm": "^0.2.89",
@@ -18,7 +16,6 @@
     "chart.js": "^4.6.2",
     "fuse.js": "^7.5.0",
     "leaflet": "^1.9.4",
-    "plotly.js-dist-min": "2.35.2",
     "tailwindcss": "^4.0.0"
   },
   "devDependencies": {
