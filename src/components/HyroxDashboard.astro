@@ -4,6 +4,29 @@ import rawHyrox from '../data/hyrox.json';
 import { deriveMilestones } from '../scripts/hyrox-milestones.js';
 const hyrox = { ...rawHyrox, milestones: deriveMilestones(rawHyrox) };
 
+const lastPerformanceUpdate =
+  'lastPerformanceUpdate' in rawHyrox &&
+  typeof rawHyrox.lastPerformanceUpdate === 'string'
+    ? rawHyrox.lastPerformanceUpdate
+    : null;
+
+const updateDate = lastPerformanceUpdate
+  ? new Date(lastPerformanceUpdate)
+  : null;
+
+const formattedUpdate =
+  updateDate && Number.isFinite(updateDate.getTime())
+    ? new Intl.DateTimeFormat('en-US', {
+        timeZone: 'America/Denver',
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric',
+        hour: 'numeric',
+        minute: '2-digit',
+        timeZoneName: 'short'
+      }).format(updateDate)
+    : null;
+
 const completed = hyrox.milestones.filter(
   milestone => milestone.completed
 ).length;
@@ -54,6 +77,21 @@ const progress = hyrox.milestones.length
         </strong>
       </div>
     </div>
+
+    <div class="performance-update">
+      <span>TRAINING DATA LAST UPDATED</span>
+
+      {formattedUpdate ? (
+        <time datetime={lastPerformanceUpdate}>
+          {formattedUpdate}
+        </time>
+      ) : (
+        <span class="update-pending">
+          Awaiting next performance update
+        </span>
+      )}
+    </div>
+
   </section>
 
   <section class="hyrox-section">
@@ -273,6 +311,27 @@ const progress = hyrox.milestones.length
   .race-goals strong {
     margin-top: 5px;
     font-size: 1.4rem;
+  }
+
+  .performance-update {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+    margin-top: 24px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .performance-update > span:first-child {
+    color: #aaa;
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+  }
+
+  .performance-update time,
+  .performance-update .update-pending {
+    color: #d0d0d0;
+    font-size: 0.75rem;
   }
 
   .hyrox-section {
