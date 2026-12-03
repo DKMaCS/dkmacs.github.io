@@ -1,11 +1,13 @@
 {
   "race": {
     "name": "HYROX Portland",
-    "date": "2027-05-23",
+    "date": "2027-05-22",
     "division": "Men's Open",
     "targetMinutes": 90,
     "stretchTargetMinutes": 75,
-    "status": "Training"
+    "status": "Training",
+    "registrationConfirmed": true,
+    "accommodationConfirmed": true
   },
   "training": {
     "startDate": "2026-11-28",

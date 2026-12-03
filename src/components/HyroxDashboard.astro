@@ -43,15 +43,38 @@ const progress = hyrox.milestones.length
 
   <!-- Race banner -->
   <section class="race-banner">
-    <div class="race-label">
-      ROAD TO HYROX
+
+    <div class="race-banner-header">
+
+        <div class="race-label">
+            ROAD TO HYROX
+        </div>
+
+        {hyrox.race.registrationConfirmed && (
+
+            <span class="race-registration-badge">
+                ✓ Registration confirmed
+            </span>
+
+        )}
+
     </div>
 
     <h1>{hyrox.race.name}</h1>
 
     <p>
-      {hyrox.race.division} · {hyrox.race.status}
+        {hyrox.race.division} · {
+            new Intl.DateTimeFormat('en-US', {
+                month: 'long',
+                day: 'numeric',
+                year: 'numeric',
+                timeZone: 'UTC'
+            }).format(
+                new Date(hyrox.race.date + 'T00:00:00Z')
+            )
+        }
     </p>
+
 
     <div class="race-countdown">
       <strong
@@ -77,6 +100,59 @@ const progress = hyrox.milestones.length
         </strong>
       </div>
     </div>
+
+
+    <div class="race-preparation">
+
+        <div class="race-preparation-item">
+
+            <span class:list={[
+                'preparation-icon',
+                { confirmed: hyrox.race.registrationConfirmed }
+            ]}>
+                {hyrox.race.registrationConfirmed ? '✓' : '○'}
+            </span>
+
+            <span>
+                {hyrox.race.registrationConfirmed
+                    ? 'Race registration secured'
+                    : 'Race registration pending'}
+            </span>
+
+        </div>
+
+        <div class="race-preparation-item">
+
+            <span class:list={[
+                'preparation-icon',
+                { confirmed: hyrox.race.accommodationConfirmed }
+            ]}>
+                {hyrox.race.accommodationConfirmed ? '✓' : '○'}
+            </span>
+
+            <span>
+                {hyrox.race.accommodationConfirmed
+                    ? 'Accommodation secured'
+                    : 'Accommodation pending'}
+            </span>
+
+        </div>
+
+        <div class="race-preparation-item">
+
+            <span class="preparation-icon in-progress">
+                ◉
+            </span>
+
+            <span>
+                Training in progress
+            </span>
+
+        </div>
+
+    </div>
+
+
 
     <div class="performance-update">
       <span>TRAINING DATA LAST UPDATED</span>
@@ -251,6 +327,63 @@ const progress = hyrox.milestones.length
     border-radius: 14px;
     border-top: 4px solid var(--hyrox-accent);
   }
+
+
+    .race-banner-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 14px;
+    }
+
+    .race-registration-badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 6px 11px;
+        border: 1px solid #55cba844;
+        border-radius: 20px;
+        background: #55cba814;
+        color: #55cba8;
+        font-size: 0.7rem;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+    }
+
+    .race-preparation {
+        display: grid;
+        gap: 11px;
+        border-top: 1px solid #ffffff22;
+        margin-top: 24px;
+        padding-top: 20px;
+    }
+
+    .race-preparation-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 0.85rem;
+        color: #d0d0d0;
+    }
+
+    .preparation-icon {
+        width: 18px;
+        text-align: center;
+        font-size: 1rem;
+        font-weight: 700;
+        color: #888;
+        flex-shrink: 0;
+    }
+
+    .preparation-icon.confirmed {
+        color: #55cba8;
+    }
+
+    .preparation-icon.in-progress {
+        color: #ff8757;
+    }
+
+
 
   .race-label {
     color: #ff8757;
