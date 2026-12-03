@@ -2,6 +2,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import data from '../data/content.json';
+import coursework from '../data/coursework.json';
 
 const summary = `
     Commercial and technical professional combining experience in
@@ -423,6 +424,7 @@ const resumeUrl = data.resume || '/assets/resume.pdf';
 
                         </p>
 
+
                         {item.focus && (
 
                             <p class="education-focus">
@@ -430,6 +432,79 @@ const resumeUrl = data.resume || '/assets/resume.pdf';
                             </p>
 
                         )}
+
+                        {coursework
+                            .filter(group => group.institution === item.institution)
+                            .map(group => (
+
+                                <details class="coursework-entry">
+
+                                    <summary class="coursework-summary">
+
+                                        <span>Selected graduate coursework</span>
+
+                                        <span
+                                            class="coursework-toggle"
+                                            aria-hidden="true"
+                                        ></span>
+
+                                    </summary>
+
+                                    <div class="coursework-content">
+
+                                        <ul class="coursework-courses">
+
+                                            {group.courses.map(([code, title]) => (
+
+                                                <li>
+
+                                                    <span class="coursework-code">
+                                                        {code}
+                                                    </span>
+
+                                                    <span>{title}</span>
+
+                                                </li>
+
+                                            ))}
+
+                                        </ul>
+
+                                        {(group.projects?.length ?? 0) > 0 && (
+
+                                            <div class="coursework-projects">
+
+                                                <h4>Additional academic projects</h4>
+
+                                                <ul class="coursework-courses">
+
+                                                    {group.projects.map(([code, title]) => (
+
+                                                        <li>
+
+                                                            <span class="coursework-code">
+                                                                {code}
+                                                            </span>
+
+                                                            <span>{title}</span>
+
+                                                        </li>
+
+                                                    ))}
+
+                                                </ul>
+
+                                            </div>
+
+                                        )}
+
+                                    </div>
+
+                                </details>
+
+                            ))
+                        }
+
 
                     </div>
 
@@ -793,6 +868,106 @@ const resumeUrl = data.resume || '/assets/resume.pdf';
         line-height: 1.7;
         margin: 12px 0 0;
     }
+
+
+    /* Graduate coursework */
+
+    .coursework-entry {
+        margin-top: 16px;
+    }
+
+    .coursework-entry summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        cursor: pointer;
+        list-style: none;
+        font-size: 0.85rem;
+        font-weight: 500;
+        padding: 8px 0;
+        opacity: 0.85;
+    }
+
+    .coursework-entry summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .coursework-entry summary:hover {
+        opacity: 1;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+    }
+
+    .coursework-toggle {
+        font-size: 1.1rem;
+        line-height: 1;
+        text-align: center;
+        width: 20px;
+        flex-shrink: 0;
+    }
+
+    .coursework-toggle::before {
+        content: '+';
+    }
+
+    .coursework-entry[open] .coursework-toggle::before {
+        content: '−';
+    }
+
+    .coursework-content {
+        padding: 16px 0 8px 14px;
+        border-left: 1px solid var(--line, #888);
+        margin-top: 8px;
+    }
+
+    .coursework-courses {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .coursework-courses li {
+        display: grid;
+        grid-template-columns: 145px minmax(0, 1fr);
+        gap: 12px;
+        font-size: 0.85rem;
+        line-height: 1.6;
+    }
+
+    .coursework-code {
+        font-size: 0.76rem;
+        opacity: 0.65;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .coursework-projects {
+        margin-top: 22px;
+    }
+
+    .coursework-projects h4 {
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin: 0 0 12px;
+    }
+
+    @media (max-width: 600px) {
+
+        .coursework-courses li {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 3px;
+        }
+
+        .coursework-courses {
+            gap: 14px;
+        }
+
+    }
+
+
 
 
     /* Contact */

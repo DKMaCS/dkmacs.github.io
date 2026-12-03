@@ -1,0 +1,55 @@
+
+[
+    {
+        "institution": "Colorado State University",
+        "degree": "Ph.D. in Computer Science",
+        "courses": [
+            ["CS 528", "Embedded Systems and Machine Learning"],
+            ["CS 580B5", "Quantum Algorithms & Optimization"],
+            ["CS 560", "Foundations of Fine-Grain Parallelism"],
+            ["ECE 520", "Optimization Methods — Control and Communications"],
+            ["ECON 736D", "Advanced Econometric Methods: Causal Inference"]
+        ]
+    },
+    {
+        "institution": "New York University",
+        "degree": "M.S. in Mathematical Sciences",
+        "courses": [
+            ["MATH-GA 2046", "Advanced Statistical Inference and Machine Learning"],
+            ["MA-GY 7033 / 7043", "Linear Algebra I & II"],
+            ["MA-GY 6213 / 6223", "Elements of Real Analysis I & II"],
+            ["VIP-GY 5001", "AI for Scientific Research"],
+            ["FRE-GY 6251", "Numerical & Simulation Techniques in Finance"],
+            ["FRE-GY 6861", "Financial Software Engineering Laboratory"],
+            ["MATH-GA 2041", "Computing in Finance"],
+            ["FRE-GY 7261", "News Analytics & Strategies"],
+            ["MATH-GA 2708", "Algorithmic Trading & Quantitative Strategies"],
+            ["FRE-GY 6901", "Fixed Income Algorithmic Trading"],
+            ["FRE-GY 7851", "Interest Rate Derivatives"]
+        ],
+        "projects": [
+            ["VIP-GY 5000", "Active Portfolio Management with Machine Learning & Time Series Forecasting"]
+        ]
+    },
+    {
+        "institution": "DePaul University",
+        "degree": "M.S. in Computer Science",
+        "courses": [
+            ["CSC 578", "Neural Networks and Deep Learning"],
+            ["DSC 540", "Advanced Machine Learning"],
+            ["DSC 478", "Programming Machine Learning Applications"],
+            ["CSC 555", "Mining Big Data"],
+            ["DSC 425", "Time Series Analysis and Forecasting"],
+            ["DSC 424", "Advanced Data Analysis"],
+            ["DSC 423", "Data Analysis and Regression"],
+            ["DSC 441", "Fundamentals of Data Science"],
+            ["CSC 421", "Applied Algorithms and Structures"],
+            ["CSC 435", "Distributed Systems I"],
+            ["CSC 453", "Database Technologies"],
+            ["CSC 402 / 403", "Data Structures I & II"],
+            ["SE 450", "Object-Oriented Software Development"],
+            ["DSC 430", "Python Programming"],
+            ["CSC 400", "Discrete Structures for Computer Science"]
+        ]
+    }
+]

@@ -75,16 +75,22 @@
           "description": "Peer-reviewed research on trust in human–AI advisory workflows.",
           "detail": "Asymmetric Trust Effects of Corrective AI in Expert Advisory Workflows Under Epistemic Dependence. This research examines how corrective AI interventions and human advisor performance influence trust in experts, AI systems, and collaborative teams.",
           "featured": true,
+
           "links": [
-            {
-                "label": "Read publication",
-                "url": "https://ojs.aaai.org/index.php/AIES/article/view/43244"
-            },
-            {
-                "label": "Conference website",
-                "url": "https://www.aies-conference.com/2026/"
-            }
-        ]
+              {
+                  "label": "Read publication",
+                  "url": "https://ojs.aaai.org/index.php/AIES/article/view/43244"
+              },
+              {
+                  "label": "View conference poster (PDF)",
+                  "url": "/research/aies-2026-poster.pdf"
+              },
+              {
+                  "label": "Conference website",
+                  "url": "https://www.aies-conference.com/2026/"
+              }
+          ]
+
       },
       {
           "id": "cross-domain-human-ai-research",
