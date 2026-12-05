@@ -15,12 +15,12 @@
     "weekly": [
       {
         "week": 1,
-        "joggingKm": 1.5008,
-        "joggingSeconds": 605,
-        "longestJogKm": 0.1743,
+        "joggingKm": 3.1514,
+        "joggingSeconds": 1240,
+        "longestJogKm": 0.1818,
         "longestJogSeconds": 70,
-        "longestJogDate": "2026-12-01",
-        "workoutCount": 1
+        "longestJogDate": "2026-12-04",
+        "workoutCount": 2
       }
     ]
   },
@@ -122,5 +122,6 @@
       "name": "Full simulation · Open",
       "fullRace": true
     }
-  ]
+  ],
+  "lastPerformanceUpdate": "2026-12-05T03:30:11Z"
 }
