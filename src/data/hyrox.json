@@ -33,12 +33,12 @@
       },
       {
         "week": 3,
-        "joggingKm": 3.6933,
-        "joggingSeconds": 1415,
-        "longestJogKm": 0.4838,
-        "longestJogSeconds": 180,
-        "longestJogDate": "2026-12-14",
-        "workoutCount": 1
+        "joggingKm": 6.4928,
+        "joggingSeconds": 2480,
+        "longestJogKm": 0.4918,
+        "longestJogSeconds": 185,
+        "longestJogDate": "2026-12-18",
+        "workoutCount": 2
       }
     ]
   },
@@ -141,5 +141,5 @@
       "fullRace": true
     }
   ],
-  "lastPerformanceUpdate": "2026-12-14T22:40:41Z"
+  "lastPerformanceUpdate": "2026-12-18T21:34:26Z"
 }
